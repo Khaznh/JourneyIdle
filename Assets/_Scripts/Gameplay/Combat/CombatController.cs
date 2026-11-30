@@ -1,5 +1,4 @@
-using System.Collections;
-using Unity.VisualScripting;
+using System;
 using UnityEngine;
 
 public class CombatController : Singleton<CombatController>
@@ -19,7 +18,7 @@ public class CombatController : Singleton<CombatController>
 
     public void CalcDamage(Combatant attacker, Combatant defender, Animator anim)
     {
-        float evade = Random.Range(0, 1f);
+        float evade = UnityEngine.Random.Range(0, 1f);
         if (evade < defender.baseStats.evadeRate)
         {
             Debug.Log(defender.name + " evaded the attack!");
@@ -28,15 +27,17 @@ public class CombatController : Singleton<CombatController>
 
         float attackValue = attacker.baseStats.attack;
 
-        float crit = Random.Range(0, 1f);
+        float crit = UnityEngine.Random.Range(0, 1f);
         if (crit < attacker.baseStats.critRate)
         {
             attackValue = attackValue * attacker.baseStats.critMultiplier;
         }
 
-        float attackPercenAfterDefValue = (attackValue * 100) / (100 + defender.baseStats.defense);
+        double attackPercenAfterDefValue = Math.Floor((attackValue * 100) / (100 + defender.baseStats.defense));
 
         defender.TakeDamage((int)attackPercenAfterDefValue);
+
+        EventManager.Instance.OnShowCombatInfoEvent(defender, (int)attackPercenAfterDefValue, crit < attacker.baseStats.critRate, evade < defender.baseStats.evadeRate);
     }
 
     private float GetClipLength(Animator anim, string clipName)

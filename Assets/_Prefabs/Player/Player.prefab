@@ -167,8 +167,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 15
-  m_fontSizeBase: 15
+  m_fontSize: 16
+  m_fontSizeBase: 16
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -336,12 +336,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
   health: 10
-  attack: 1
-  defense: 0
+  attack: 0
+  defense: 100
   attackSpeed: 1.5
   evadeRate: 0
   counterRate: 0
-  critRate: 0
+  critRate: 1
   critMultiplier: 2
   lifeSteal: 0
 --- !u!114 &7181585494383963009
@@ -373,6 +373,7 @@ GameObject:
   - component: {fileID: 6710447004962402491}
   - component: {fileID: 5066148764072925355}
   - component: {fileID: 6334962408308463721}
+  - component: {fileID: 364445882479679720}
   m_Layer: 0
   m_Name: Health
   m_TagString: Untagged
@@ -442,6 +443,20 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &364445882479679720
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8092133681478014848}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0757847d9c2ddd2408ec285f0fbf2744, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthCombatant
+  healthText: {fileID: 1756895709743021578}
+  fillImage: {fileID: 2836492926000809356}
 --- !u!1 &8194450942004621111
 GameObject:
   m_ObjectHideFlags: 0

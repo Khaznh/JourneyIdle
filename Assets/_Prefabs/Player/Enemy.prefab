@@ -242,8 +242,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 15
-  m_fontSizeBase: 15
+  m_fontSize: 16
+  m_fontSizeBase: 16
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -390,6 +390,7 @@ GameObject:
   - component: {fileID: 2245603087416457787}
   - component: {fileID: 2642336855087270377}
   - component: {fileID: 7529890919810338675}
+  - component: {fileID: 1272998380760046451}
   m_Layer: 0
   m_Name: Health
   m_TagString: Untagged
@@ -459,6 +460,20 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &1272998380760046451
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6802745366930207705}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0757847d9c2ddd2408ec285f0fbf2744, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthCombatant
+  healthText: {fileID: 730322692199982945}
+  fillImage: {fileID: 6520395124800858658}
 --- !u!1 &9174546839875202751
 GameObject:
   m_ObjectHideFlags: 0

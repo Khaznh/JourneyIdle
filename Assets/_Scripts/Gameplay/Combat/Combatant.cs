@@ -19,7 +19,9 @@ public class Combatant : MonoBehaviour
     [Header("Combatant Misc")]
     public Animator combatantAnimator;
 
+    public bool isCombat = true;
     private float timer = 0f;
+
 
     public void Awake()
     {
@@ -47,6 +49,11 @@ public class Combatant : MonoBehaviour
         if (enemy == null || !enemy.gameObject.activeInHierarchy)
         {
             enemy = null;
+            return;
+        }
+
+        if (!isCombat)
+        {
             return;
         }
 

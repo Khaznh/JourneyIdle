@@ -18,6 +18,7 @@ public class Combatant : MonoBehaviour
 
     [Header("Combatant Misc")]
     public Animator combatantAnimator;
+    public int expGain = 4;
 
     public bool isCombat = true;
     private float timer = 0f;
@@ -102,6 +103,7 @@ public class Combatant : MonoBehaviour
         if (combatantType == CombatantType.Enemy)
         {
             EventManager.Instance.OnKillEnemyEvent();
+            EventManager.Instance.OnExpGainEvent(4);
         }
     }
 

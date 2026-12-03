@@ -7,6 +7,7 @@ public class EventManager : Singleton<EventManager>
     public event Action<Combatant, int, bool, bool> OnShowCombatDamage;
     public event Action<int> OnExpGain;
     public event Action<int, int> OnExpGainUpdateUI;
+    public event Action<int> OnLevelUp;
     public event Action<string, Combatant> OnPerkAdded;
     public event Action OnKillEnemy;
 
@@ -28,6 +29,11 @@ public class EventManager : Singleton<EventManager>
     public void OnExpGainUpdateUIEvent(int currentExp, int expNeed)
     {
         OnExpGainUpdateUI?.Invoke(currentExp, expNeed);
+    }
+
+    public void OnLevelUpEvent(int level)
+    {
+        OnLevelUp?.Invoke(level);
     }
 
     public void OnPerkAddedEvent(string perkName, Combatant combatant)

@@ -7,6 +7,19 @@ public class PerkController : Singleton<PerkController>
 
     [SerializeField] private List<(Combatant Combatant, PerkData PerkData)> currentPerk = new();
 
+    private void OnEnable()
+    {
+        
+    }
+
+    private void OnDisable()
+    {
+        foreach (var perk in currentPerk)
+        {
+            ResetPerk(perk.Combatant);
+        }
+    }
+
     public void ApplyPerk(Combatant combatant)
     {
         ResetPerk(combatant);

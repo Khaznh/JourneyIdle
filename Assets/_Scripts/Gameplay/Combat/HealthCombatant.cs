@@ -24,7 +24,7 @@ public class HealthCombatant : MonoBehaviour
         EventManager.Instance.OnHealthChange -= Instance_OnHealthChange;
     }
 
-    private void Instance_OnHealthChange(Combatant combatant, int curr, int max)
+    private void Instance_OnHealthChange(Combatant combatant, float curr, float max)
     {
         if (this.combatant != combatant)
         {

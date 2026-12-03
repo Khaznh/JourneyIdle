@@ -9,8 +9,8 @@ public class Combatant : MonoBehaviour
     public BaseStats baseStats;
 
     [Header("Combatant Current Stats")]
-    [SerializeField] private int maxHealth;
-    public int currentHealth;
+    public float maxHealth;
+    public float currentHealth;
 
     [Header("Combatant Type")]
     public CombatantType combatantType;
@@ -62,7 +62,7 @@ public class Combatant : MonoBehaviour
 
     public void Attack()
     {
-        float interval = 1f / baseStats.attackSpeed;
+        float interval = 1f / baseStats.GetAttackSpeed();
         timer += Time.deltaTime;
 
         while (timer >= interval)
@@ -98,6 +98,11 @@ public class Combatant : MonoBehaviour
     {
         gameObject.SetActive(false);
         Debug.Log(gameObject.name + " has died.");
+
+        if (combatantType == CombatantType.Enemy)
+        {
+            EventManager.Instance.OnKillEnemyEvent();
+        }
     }
 
     public void GetData()
@@ -105,8 +110,14 @@ public class Combatant : MonoBehaviour
         baseStats = GetComponent<BaseStats>();
         combatantAnimator = GetComponentInChildren<Animator>();
 
-        maxHealth = baseStats.health;
+        maxHealth = baseStats.GetHealth();
         currentHealth = maxHealth;
+    }
+
+    public void UpdateHealthAfterPerk()
+    {
+        maxHealth = baseStats.GetHealth();
+        EventManager.Instance.OnHealthCombatantChange(this, currentHealth, maxHealth);
     }
 }
 

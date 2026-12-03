@@ -5,7 +5,7 @@ public class CombatController : Singleton<CombatController>
 {
     public void Attack(Combatant attacker)
     {
-        float attackSpeed = attacker.baseStats.attackSpeed;
+        float attackSpeed = attacker.baseStats.GetAttackSpeed();
         if (attackSpeed <= 0f) return;
 
         Animator anim = attacker.combatantAnimator;
@@ -19,25 +19,25 @@ public class CombatController : Singleton<CombatController>
     public void CalcDamage(Combatant attacker, Combatant defender, Animator anim)
     {
         float evade = UnityEngine.Random.Range(0, 1f);
-        if (evade < defender.baseStats.evadeRate)
+        if (evade < defender.baseStats.GetEvadeRate())
         {
             Debug.Log(defender.name + " evaded the attack!");
             return;
         }
 
-        float attackValue = attacker.baseStats.attack;
+        float attackValue = attacker.baseStats.GetAttack();
 
         float crit = UnityEngine.Random.Range(0, 1f);
-        if (crit < attacker.baseStats.critRate)
+        if (crit < attacker.baseStats.GetCritRate())
         {
-            attackValue = attackValue * attacker.baseStats.critMultiplier;
+            attackValue = attackValue * attacker.baseStats.GetCritMultiplier();
         }
 
-        double attackPercenAfterDefValue = Math.Floor((attackValue * 100) / (100 + defender.baseStats.defense));
+        double attackPercenAfterDefValue = Math.Floor((attackValue * 100) / (100 + defender.baseStats.GetDefense()));
 
         defender.TakeDamage((int)attackPercenAfterDefValue);
 
-        EventManager.Instance.OnShowCombatInfoEvent(defender, (int)attackPercenAfterDefValue, crit < attacker.baseStats.critRate, evade < defender.baseStats.evadeRate);
+        EventManager.Instance.OnShowCombatInfoEvent(defender, (int)attackPercenAfterDefValue, crit < attacker.baseStats.GetCritRate(), evade < defender.baseStats.GetEvadeRate());
     }
 
     private float GetClipLength(Animator anim, string clipName)

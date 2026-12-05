@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Swift Strikes
   m_EditorClassIdentifier: Assembly-CSharp::PerkData
   displayName: Swift Strikes
-  description: Increases Attack Speed by 8%.
+  description: 'Passive: Increases Attack Speed by 8%.'
   icon: {fileID: 0}
   rarity: 0
   isPerkIncreaseStats: 1

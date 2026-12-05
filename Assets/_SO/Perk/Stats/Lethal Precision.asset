@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Lethal Precision
   m_EditorClassIdentifier: Assembly-CSharp::PerkData
   displayName: Lethal Precision
-  description: Increases Crit Multiplier by 15%.
+  description: 'Passive: Increases Crit Multiplier by 15%.'
   icon: {fileID: 0}
   rarity: 0
   isPerkIncreaseStats: 1

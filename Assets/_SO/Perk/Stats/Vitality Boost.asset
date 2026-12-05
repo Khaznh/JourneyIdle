@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Vitality Boost
   m_EditorClassIdentifier: Assembly-CSharp::PerkData
   displayName: Vitality Boost
-  description: Increases Max Health by 10%.
+  description: 'Passive: Increases Max Health by 10%.'
   icon: {fileID: 0}
   rarity: 0
   isPerkIncreaseStats: 1

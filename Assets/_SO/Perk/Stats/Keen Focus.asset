@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Keen Focus
   m_EditorClassIdentifier: Assembly-CSharp::PerkData
   displayName: Keen Focus
-  description: Increases Crit Rate by 5%.
+  description: 'Passive: Increases Crit Rate by 5%.'
   icon: {fileID: 0}
   rarity: 0
   isPerkIncreaseStats: 1

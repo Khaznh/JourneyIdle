@@ -250,6 +250,9 @@ PrefabInstance:
       addedObject: {fileID: 496626013}
     - targetCorrespondingSourceObject: {fileID: 5169652807627899329, guid: f2ac1c07e469b23428449b3d9eea5a5d, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 496626018}
+    - targetCorrespondingSourceObject: {fileID: 5169652807627899329, guid: f2ac1c07e469b23428449b3d9eea5a5d, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 496626014}
   m_SourcePrefab: {fileID: 100100000, guid: f2ac1c07e469b23428449b3d9eea5a5d, type: 3}
 --- !u!1001 &200149796
@@ -325,6 +328,7 @@ GameObject:
   - component: {fileID: 377539497}
   - component: {fileID: 377539496}
   - component: {fileID: 377539495}
+  - component: {fileID: 377539499}
   m_Layer: 5
   m_Name: UIChapterCanvas
   m_TagString: Untagged
@@ -415,6 +419,22 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &377539499
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 377539493}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe7d5d76257a9464eb3ca6eba7d795f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIController
+  choosePerkScreen: {fileID: 7619312808399327835, guid: 05a8e7d9820fdbc499d62add42778c28, type: 3}
+  perkItemCommon: {fileID: 8780821109515686363, guid: 75451aca68d111743a31b4f4d92cd5a4, type: 3}
+  perkItemLegendary: {fileID: 2406871217138130414, guid: 2de7167e7a29db84e913710129740e29, type: 3}
+  perkItemMythic: {fileID: 4395078146562238626, guid: d90b8cc1ac7d36d4cb9bff6dfe0061d5, type: 3}
 --- !u!1 &482494806
 GameObject:
   m_ObjectHideFlags: 0
@@ -537,6 +557,19 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &496626018
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 496626009}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97fecad90cbe9114a872bc3562954a1e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerManager
+  playerCombatant: {fileID: 0}
 --- !u!1 &511831355
 GameObject:
   m_ObjectHideFlags: 0
@@ -890,6 +923,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ExpBar
   expText: {fileID: 1725363155}
   fillImage: {fileID: 1915328650}
+  fillDuration: 0.35
 --- !u!1 &676264020
 GameObject:
   m_ObjectHideFlags: 0
@@ -1565,6 +1599,50 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2044998317
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2044998319}
+  - component: {fileID: 2044998320}
+  m_Layer: 0
+  m_Name: FlowController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2044998319
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2044998317}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2044998320
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2044998317}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b24dc2cc517ec6f48a533d7fb40b5bd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlowManager
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1575,9 +1653,10 @@ SceneRoots:
   - {fileID: 31219768}
   - {fileID: 1921211262}
   - {fileID: 1300288494}
+  - {fileID: 939026175}
   - {fileID: 1474925399}
   - {fileID: 1266394812}
-  - {fileID: 939026175}
+  - {fileID: 2044998319}
   - {fileID: 482494807}
   - {fileID: 486797299}
   - {fileID: 1492464698}

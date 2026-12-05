@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Nimble Footwork
   m_EditorClassIdentifier: Assembly-CSharp::PerkData
   displayName: Nimble Footwork
-  description: Increases Evade Rate by 5%.
+  description: 'Passive: Increases Evade Rate by 5%.'
   icon: {fileID: 0}
   rarity: 0
   isPerkIncreaseStats: 1

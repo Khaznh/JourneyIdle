@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Vampiric Touch
   m_EditorClassIdentifier: Assembly-CSharp::PerkData
   displayName: Vampiric Touch
-  description: Increases Life Steal by 4%.
+  description: 'Passive: Increases Life Steal by 4%.'
   icon: {fileID: 0}
   rarity: 0
   isPerkIncreaseStats: 1

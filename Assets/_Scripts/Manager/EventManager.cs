@@ -1,4 +1,6 @@
+using NUnit.Framework;
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class EventManager : Singleton<EventManager>
@@ -8,8 +10,16 @@ public class EventManager : Singleton<EventManager>
     public event Action<int> OnExpGain;
     public event Action<int, int> OnExpGainUpdateUI;
     public event Action<int> OnLevelUp;
+    public event Action<List<PerkData>> OnChoose3Perk;
+    public event Action<string, Combatant> OnChoosePerk;
     public event Action<string, Combatant> OnPerkAdded;
     public event Action OnKillEnemy;
+
+    protected override void Awake()
+    {
+        base.Awake();
+        DontDestroyOnLoad(gameObject);
+    }
 
     public void OnHealthCombatantChange(Combatant combatant, float currentHealth, float maxHealth)
     {
@@ -34,6 +44,16 @@ public class EventManager : Singleton<EventManager>
     public void OnLevelUpEvent(int level)
     {
         OnLevelUp?.Invoke(level);
+    }
+
+    public void OnChoose3PerkEvent(List<PerkData> perkList)
+    {
+        OnChoose3Perk?.Invoke(perkList);
+    }
+
+    public void OnChoosePerkEvent(string perkName, Combatant combatant)
+    {
+        OnChoosePerk?.Invoke(perkName, combatant);
     }
 
     public void OnPerkAddedEvent(string perkName, Combatant combatant)

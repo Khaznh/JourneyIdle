@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Riposte Stance
   m_EditorClassIdentifier: Assembly-CSharp::PerkData
   displayName: Riposte Stance
-  description: Increases Counter Rate by 5%.
+  description: 'Passive: Increases Counter Rate by 5%.'
   icon: {fileID: 0}
   rarity: 0
   isPerkIncreaseStats: 1

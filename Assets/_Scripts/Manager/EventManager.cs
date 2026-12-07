@@ -15,7 +15,8 @@ public class EventManager : Singleton<EventManager>
     public event Action<string, Combatant> OnPerkAdded;
     public event Action OnKillEnemy;
     public event Action OnSumary;
-
+    public event Action<EncounterType> OnEncounterTrigger;
+    public event Action<EncounterType> OnEncounterShowUI;
     protected override void Awake()
     {
         base.Awake();
@@ -70,5 +71,15 @@ public class EventManager : Singleton<EventManager>
     public void OnSumaryEvent()
     {
         OnSumary?.Invoke();
+    }
+
+    public void OnEncounterTriggerEvent(EncounterType encounterType)
+    {
+        OnEncounterTrigger?.Invoke(encounterType);
+    }
+
+    public void OnEncounterShowUIEvent(EncounterType encounterType)
+    {
+        OnEncounterShowUI?.Invoke(encounterType);
     }
 }

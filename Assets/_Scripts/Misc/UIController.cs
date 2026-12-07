@@ -16,6 +16,11 @@ public class UIController : Singleton<UIController>
         EventManager.Instance.OnChoose3Perk += ShowChoosePerkScreen;
     }
 
+    private void OnDestroy()
+    {
+        EventManager.Instance.OnChoose3Perk -= ShowChoosePerkScreen;
+    }
+
     private void ShowChoosePerkScreen(List<PerkData> perkList)
     {
         GameObject choosePerk = AddScreen(choosePerkScreen);

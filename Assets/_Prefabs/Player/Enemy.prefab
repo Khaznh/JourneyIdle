@@ -123,7 +123,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dc1a32609b1a8aa4da90e692fe57a625, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStats
-  health: 5
+  health: 10
   attack: 1
   defense: 0
   attackSpeed: 1
@@ -132,6 +132,15 @@ MonoBehaviour:
   critRate: 0
   critMultiplier: 2
   lifeSteal: 0
+  healthIncrease: 0
+  attackIncrease: 0
+  defenseIncrease: 0
+  attackSpeedIncrease: 0
+  evadeRateIncrease: 0
+  counterRateIncrease: 0
+  critRateIncrease: 0
+  critMultiplierIncrease: 0
+  lifeStealIncrease: 0
 --- !u!114 &59416152415082067
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -150,6 +159,8 @@ MonoBehaviour:
   combatantType: 1
   enemy: {fileID: 0}
   combatantAnimator: {fileID: 7096331946453464658}
+  expGain: 4
+  isCombat: 1
 --- !u!1 &2795833901461189042
 GameObject:
   m_ObjectHideFlags: 0

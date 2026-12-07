@@ -18,8 +18,6 @@ MonoBehaviour:
     - {fileID: 1787964938211353581, guid: 11806ed0a2c8c684e8acfe0cba20d21a, type: 3}
     - {fileID: 1787964938211353581, guid: 11806ed0a2c8c684e8acfe0cba20d21a, type: 3}
     - {fileID: 1787964938211353581, guid: 11806ed0a2c8c684e8acfe0cba20d21a, type: 3}
-  - distanceFromPreviousNode: 5
+  - distanceFromPreviousNode: 3
     enemiesInNode:
-    - {fileID: 1787964938211353581, guid: 11806ed0a2c8c684e8acfe0cba20d21a, type: 3}
-    - {fileID: 1787964938211353581, guid: 11806ed0a2c8c684e8acfe0cba20d21a, type: 3}
-    - {fileID: 1787964938211353581, guid: 11806ed0a2c8c684e8acfe0cba20d21a, type: 3}
+    - {fileID: 1144887563915493798, guid: 77813a78509d2e14a91e45f92fda097c, type: 3}

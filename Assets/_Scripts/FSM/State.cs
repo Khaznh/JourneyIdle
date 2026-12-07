@@ -33,7 +33,7 @@ public class State
 
     }
 
-    public virtual float GetStateTimer()
+    public virtual float GetTimeInState()
     {
         return Time.time - timer;
     }

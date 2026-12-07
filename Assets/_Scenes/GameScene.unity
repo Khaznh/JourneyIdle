@@ -179,6 +179,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 5169652807627899329, guid: f2ac1c07e469b23428449b3d9eea5a5d, type: 3}
+      propertyPath: m_TagString
+      value: Player
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 8044114806061618699, guid: f2ac1c07e469b23428449b3d9eea5a5d, type: 3}
     m_RemovedGameObjects: []
@@ -1531,8 +1535,6 @@ Transform:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 1668950294}
-  - {fileID: 37716251}
   - {fileID: 1921211262}
   - {fileID: 1300288494}
   - {fileID: 939026175}
@@ -1547,3 +1549,5 @@ SceneRoots:
   - {fileID: 519420032}
   - {fileID: 619394802}
   - {fileID: 511831358}
+  - {fileID: 1668950294}
+  - {fileID: 37716251}

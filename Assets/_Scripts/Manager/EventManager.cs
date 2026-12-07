@@ -14,6 +14,7 @@ public class EventManager : Singleton<EventManager>
     public event Action<string, Combatant> OnChoosePerk;
     public event Action<string, Combatant> OnPerkAdded;
     public event Action OnKillEnemy;
+    public event Action OnSumary;
 
     protected override void Awake()
     {
@@ -64,5 +65,10 @@ public class EventManager : Singleton<EventManager>
     public void OnKillEnemyEvent()
     {
         OnKillEnemy?.Invoke();
+    }
+
+    public void OnSumaryEvent()
+    {
+        OnSumary?.Invoke();
     }
 }

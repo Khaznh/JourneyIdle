@@ -56,10 +56,11 @@ public class PerkController : Singleton<PerkController>
                 break;
             }
         }
-        EventManager.Instance.OnPerkAddedEvent(perkName, combatant);
 
         ApplyPerk(combatant);
         combatant.UpdateHealthAfterPerk();
+
+        EventManager.Instance.OnPerkAddedEvent(perkName, combatant);
     }
 
     //Need to change to only include 1 perk that increase stats and 2 perk that is not increase stats 4/12

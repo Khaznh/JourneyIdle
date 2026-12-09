@@ -6,6 +6,7 @@ using UnityEngine;
 public class EventManager : Singleton<EventManager>
 {
     public event Action<Combatant, float, float> OnHealthChange;
+    public event Action<Combatant, int> OnHeal;
     public event Action<Combatant, int, bool, bool> OnShowCombatDamage;
     public event Action<int> OnExpGain;
     public event Action<int, int> OnExpGainUpdateUI;
@@ -17,6 +18,8 @@ public class EventManager : Singleton<EventManager>
     public event Action OnSumary;
     public event Action<EncounterType> OnEncounterTrigger;
     public event Action<EncounterType> OnEncounterShowUI;
+    public event Action OnEncounterEnd;
+
     protected override void Awake()
     {
         base.Awake();
@@ -26,6 +29,11 @@ public class EventManager : Singleton<EventManager>
     public void OnHealthCombatantChange(Combatant combatant, float currentHealth, float maxHealth)
     {
         OnHealthChange?.Invoke(combatant, currentHealth, maxHealth);
+    }
+
+    public void OnHealEvent(Combatant combatant, int healAmount) 
+    {
+        OnHeal.Invoke(combatant, healAmount);
     }
 
     public void OnShowCombatInfoEvent(Combatant combatant, int damage, bool isCritical, bool isMiss)
@@ -81,5 +89,10 @@ public class EventManager : Singleton<EventManager>
     public void OnEncounterShowUIEvent(EncounterType encounterType)
     {
         OnEncounterShowUI?.Invoke(encounterType);
+    }
+
+    public void OnEncounterEndEvent()
+    {
+        OnEncounterEnd?.Invoke();
     }
 }

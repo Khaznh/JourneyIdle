@@ -9,16 +9,21 @@ public class UIController : Singleton<UIController>
     [SerializeField] private GameObject perkItemLegendary;
     [SerializeField] private GameObject perkItemMythic;
 
+    [Header("Encounter")]
+    [SerializeField] private GameObject camp;
+
     private Stack<GameObject> screenStack = new Stack<GameObject>();
 
     private void Start()
     {
         EventManager.Instance.OnChoose3Perk += ShowChoosePerkScreen;
+        EventManager.Instance.OnEncounterShowUI += SpawnEncounterUI;
     }
 
     private void OnDestroy()
     {
         EventManager.Instance.OnChoose3Perk -= ShowChoosePerkScreen;
+        EventManager.Instance.OnEncounterShowUI -= SpawnEncounterUI;
     }
 
     private void ShowChoosePerkScreen(List<PerkData> perkList)
@@ -45,6 +50,17 @@ public class UIController : Singleton<UIController>
             }
 
             perkItem.GetComponent<PerkItem>().Init(perk);
+        }
+    }
+
+    private void SpawnEncounterUI(EncounterType encounterType)
+    {
+        switch (encounterType)
+        {
+            case EncounterType.Camp:
+                GameObject campIns= AddScreen(camp);
+                campIns.transform.SetAsFirstSibling();
+                break;
         }
     }
 

@@ -12,7 +12,6 @@ public class PlayerEncounterState : State
         ((PlayerEntity)entity).playerCombatant.isCombat = true;
         ((PlayerEntity)entity).rb.linearVelocity = Vector2.zero;
         EventManager.Instance.OnEncounterShowUIEvent(((PlayerEntity)entity).currentEncounterType);
-        Debug.Log("AA");
     }
 
     public override void ExitState()

@@ -20,7 +20,7 @@ public class ChapterSetUpController : Singleton<ChapterSetUpController>
             
             foreach (var enemy in node.enemiesInNode)
             {   
-                Instantiate(enemy, new Vector3(currentX, 1, 0), Quaternion.identity);
+                Instantiate(enemy, new Vector3(currentX, 1.5f, 0), Quaternion.identity);
                 currentX++;
             }
         }

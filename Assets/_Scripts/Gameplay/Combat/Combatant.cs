@@ -37,6 +37,12 @@ public class Combatant : MonoBehaviour
     public void Start()
     {
         EventManager.Instance.OnHealthCombatantChange(this, currentHealth, maxHealth);
+        EventManager.Instance.OnHeal += Heal;
+    }
+
+    public void OnDisable()
+    {
+        EventManager.Instance.OnHeal -= Heal;
     }
 
     public void Update()
@@ -119,6 +125,17 @@ public class Combatant : MonoBehaviour
     public void UpdateHealthAfterPerk()
     {
         maxHealth = baseStats.GetHealth();
+        EventManager.Instance.OnHealthCombatantChange(this, currentHealth, maxHealth);
+    }
+
+    public void Heal(Combatant combatant, int healAmount)
+    {
+        if (combatant.combatantType != CombatantType.Player)
+        {
+            return;
+        }
+
+        currentHealth = ((currentHealth + healAmount) > baseStats.GetHealth()) ? baseStats.GetHealth() : currentHealth + healAmount;
         EventManager.Instance.OnHealthCombatantChange(this, currentHealth, maxHealth);
     }
 }

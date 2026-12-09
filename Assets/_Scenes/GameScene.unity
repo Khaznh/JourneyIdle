@@ -133,7 +133,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 621799893832685193, guid: f2ac1c07e469b23428449b3d9eea5a5d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 621799893832685193, guid: f2ac1c07e469b23428449b3d9eea5a5d, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1169,6 +1169,7 @@ MonoBehaviour:
   perkItemCommon: {fileID: 8780821109515686363, guid: 75451aca68d111743a31b4f4d92cd5a4, type: 3}
   perkItemLegendary: {fileID: 2406871217138130414, guid: 2de7167e7a29db84e913710129740e29, type: 3}
   perkItemMythic: {fileID: 4395078146562238626, guid: d90b8cc1ac7d36d4cb9bff6dfe0061d5, type: 3}
+  camp: {fileID: 71081107489268331, guid: 3ddd89a7f7b1341499402c25c59c1852, type: 3}
 --- !u!1 &384377976
 GameObject:
   m_ObjectHideFlags: 0

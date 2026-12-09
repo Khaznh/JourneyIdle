@@ -32,12 +32,14 @@ public class PlayerEntity : Entity
     {
         EventManager.Instance.OnSumary += WinGame;
         EventManager.Instance.OnEncounterTrigger += EncounterTrigger;
+        EventManager.Instance.OnEncounterEnd += EncounterEnd;
     }
 
     private void OnDisable()
     {
         EventManager.Instance.OnSumary -= WinGame;
         EventManager.Instance.OnEncounterTrigger -= EncounterTrigger;
+        EventManager.Instance.OnEncounterEnd -= EncounterEnd;
     }
 
     private void EncounterTrigger(EncounterType encounterType)
@@ -45,6 +47,11 @@ public class PlayerEntity : Entity
         currentEncounterType = encounterType;
 
         fsm.ChangeState(encounterState);
+    }
+
+    private void EncounterEnd()
+    {
+        fsm.ChangeState(movingState);
     }
 
     private void WinGame()

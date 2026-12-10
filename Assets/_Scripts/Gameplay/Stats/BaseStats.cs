@@ -8,7 +8,7 @@ public class BaseStats : MonoBehaviour
     public float defense;
 
     public float attackSpeed;
-    [Range(0,1)] public float evadeRate;
+    [Range(0, 1)] public float evadeRate;
 
     [Header("Advanced Stats")]
     [Range(0, 1)] public float counterRate;
@@ -28,6 +28,12 @@ public class BaseStats : MonoBehaviour
     public float critRateIncrease;
     public float critMultiplierIncrease;
     public float lifeStealIncrease;
+
+    [Header("Encounter %")]
+    public float bonusAttackIncrease;
+    public float bonusAttackSpeedIncrease;
+    public float bonusCritMultiplier;
+    public float bonusCritRate;
 
     public void ResetIncrease()
     {
@@ -49,7 +55,7 @@ public class BaseStats : MonoBehaviour
 
     public float GetAttack()
     {
-        return attack * (1 + (attackIncrease / 100));
+        return attack * (1 + ((attackIncrease + bonusAttackIncrease) / 100));
     }
 
     public float GetDefense()
@@ -59,32 +65,32 @@ public class BaseStats : MonoBehaviour
 
     public float GetAttackSpeed()
     {
-        return attackSpeed * (1 + (attackSpeedIncrease / 100));
+        return attackSpeed * (1 + ((attackSpeedIncrease + bonusAttackSpeedIncrease)/ 100));
     }
 
     public float GetEvadeRate()
     {
-        return evadeRate + evadeRateIncrease;
+        return evadeRate * 100 + evadeRateIncrease;
     }
 
     public float GetCounterRate()
     {
-        return counterRate + counterRateIncrease;
+        return counterRate * 100 + counterRateIncrease;
     }
 
     public float GetCritRate()
     {
-        return critRate + critRateIncrease;
+        return critRate * 100 + critRateIncrease + bonusCritRate;
     }
 
     public float GetCritMultiplier()
     {
-        return critMultiplier + critMultiplierIncrease;
+        return critMultiplier * 100 + critMultiplierIncrease + bonusCritMultiplier;
     }
 
     public float GetLifeSteal()
     {
-        return lifeSteal + lifeStealIncrease;
+        return lifeSteal * 100 + lifeStealIncrease;
     }
 }
 

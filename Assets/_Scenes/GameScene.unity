@@ -169,10 +169,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2814938347272915695, guid: f2ac1c07e469b23428449b3d9eea5a5d, type: 3}
       propertyPath: attack
-      value: 8.75
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 2814938347272915695, guid: f2ac1c07e469b23428449b3d9eea5a5d, type: 3}
       propertyPath: critRate
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2814938347272915695, guid: f2ac1c07e469b23428449b3d9eea5a5d, type: 3}
+      propertyPath: bonusAttackIncrease
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5169652807627899329, guid: f2ac1c07e469b23428449b3d9eea5a5d, type: 3}
@@ -1170,6 +1174,7 @@ MonoBehaviour:
   perkItemLegendary: {fileID: 2406871217138130414, guid: 2de7167e7a29db84e913710129740e29, type: 3}
   perkItemMythic: {fileID: 4395078146562238626, guid: d90b8cc1ac7d36d4cb9bff6dfe0061d5, type: 3}
   camp: {fileID: 71081107489268331, guid: 3ddd89a7f7b1341499402c25c59c1852, type: 3}
+  angel: {fileID: 6805950285344660736, guid: 23467727e2752ed419114f4c0a14fc65, type: 3}
 --- !u!1 &384377976
 GameObject:
   m_ObjectHideFlags: 0

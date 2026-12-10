@@ -49,6 +49,7 @@ public class CampChooseUI : MonoBehaviour
         {
             return;
         }
+        // Quang cao
 
         EventManager.Instance.OnHealEvent(PlayerManager.Instance.playerCombatant, 30);
         EventManager.Instance.OnExpGainEvent(12);

@@ -11,6 +11,7 @@ public class UIController : Singleton<UIController>
 
     [Header("Encounter")]
     [SerializeField] private GameObject camp;
+    [SerializeField] private GameObject angel;
 
     private Stack<GameObject> screenStack = new Stack<GameObject>();
 
@@ -60,6 +61,9 @@ public class UIController : Singleton<UIController>
             case EncounterType.Camp:
                 GameObject campIns= AddScreen(camp);
                 campIns.transform.SetAsFirstSibling();
+                break;
+            case EncounterType.Angel:
+                GameObject angelIns = AddScreen(angel);
                 break;
         }
     }

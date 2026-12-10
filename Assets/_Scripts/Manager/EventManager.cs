@@ -19,6 +19,7 @@ public class EventManager : Singleton<EventManager>
     public event Action<EncounterType> OnEncounterTrigger;
     public event Action<EncounterType> OnEncounterShowUI;
     public event Action OnEncounterEnd;
+    public event Action OnAngel;
 
     protected override void Awake()
     {
@@ -94,5 +95,10 @@ public class EventManager : Singleton<EventManager>
     public void OnEncounterEndEvent()
     {
         OnEncounterEnd?.Invoke();
+    }
+
+    public void OnAngelEvent() 
+    {
+        OnAngel?.Invoke();
     }
 }

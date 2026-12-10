@@ -20,7 +20,7 @@ MonoBehaviour:
     - {fileID: 1787964938211353581, guid: 11806ed0a2c8c684e8acfe0cba20d21a, type: 3}
   - distanceFromPreviousNode: 5
     enemiesInNode:
-    - {fileID: 7156204106999629285, guid: 3110953f68c067a45954f09f101f8ea7, type: 3}
+    - {fileID: 8603722378973934002, guid: e16004f493fdfbc4f8916171833715cc, type: 3}
   - distanceFromPreviousNode: 5
     enemiesInNode:
     - {fileID: 1144887563915493798, guid: 77813a78509d2e14a91e45f92fda097c, type: 3}

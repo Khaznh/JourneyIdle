@@ -18,7 +18,7 @@ public class CombatController : Singleton<CombatController>
 
     public void CalcDamage(Combatant attacker, Combatant defender, Animator anim)
     {
-        float evade = UnityEngine.Random.Range(0, 1f);
+        float evade = UnityEngine.Random.Range(0, 100f);
         if (evade < defender.baseStats.GetEvadeRate())
         {
             Debug.Log(defender.name + " evaded the attack!");
@@ -27,10 +27,10 @@ public class CombatController : Singleton<CombatController>
 
         float attackValue = attacker.baseStats.GetAttack();
 
-        float crit = UnityEngine.Random.Range(0, 1f);
+        float crit = UnityEngine.Random.Range(0, 100f);
         if (crit < attacker.baseStats.GetCritRate())
         {
-            attackValue = attackValue * attacker.baseStats.GetCritMultiplier();
+            attackValue = attackValue * (attacker.baseStats.GetCritMultiplier() / 100);
         }
 
         double attackPercenAfterDefValue = Math.Floor((attackValue * 100) / (100 + defender.baseStats.GetDefense()));

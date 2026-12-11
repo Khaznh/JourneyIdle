@@ -298,9 +298,12 @@ GameObject:
   - component: {fileID: 621799893832685193}
   - component: {fileID: 2814938347272915695}
   - component: {fileID: 7181585494383963009}
+  - component: {fileID: 860057403255029638}
+  - component: {fileID: 8585652390232620333}
+  - component: {fileID: 4835001963252297345}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -336,14 +339,27 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
   health: 10
-  attack: 0
+  attack: 10
   defense: 100
   attackSpeed: 1.5
   evadeRate: 0
   counterRate: 0
-  critRate: 1
+  critRate: 0.5
   critMultiplier: 2
   lifeSteal: 0
+  healthIncrease: 0
+  attackIncrease: 0
+  defenseIncrease: 0
+  attackSpeedIncrease: 0
+  evadeRateIncrease: 0
+  counterRateIncrease: 0
+  critRateIncrease: 0
+  critMultiplierIncrease: 0
+  lifeStealIncrease: 0
+  bonusAttackIncrease: 0
+  bonusAttackSpeedIncrease: 0
+  bonusCritMultiplier: 0
+  bonusCritRate: 0
 --- !u!114 &7181585494383963009
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -362,6 +378,65 @@ MonoBehaviour:
   combatantType: 0
   enemy: {fileID: 0}
   combatantAnimator: {fileID: 4015958969450518889}
+  expGain: 4
+  isCombat: 1
+--- !u!114 &860057403255029638
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5169652807627899329}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dbc51ae00a7938c46a119d1bc0ed675f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerEntity
+  playerCombatant: {fileID: 0}
+  rb: {fileID: 0}
+  currentEncounterType: 0
+  moveSpeed: 50
+--- !u!114 &8585652390232620333
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5169652807627899329}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97fecad90cbe9114a872bc3562954a1e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerManager
+  playerCombatant: {fileID: 0}
+  playerEntity: {fileID: 0}
+--- !u!50 &4835001963252297345
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5169652807627899329}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 0
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
 --- !u!1 &8092133681478014848
 GameObject:
   m_ObjectHideFlags: 0
@@ -468,7 +543,6 @@ GameObject:
   - component: {fileID: 6815873987033888109}
   - component: {fileID: 817296016153453243}
   - component: {fileID: 4906832087493381710}
-  - component: {fileID: 8044114806061618699}
   m_Layer: 0
   m_Name: AttackRange
   m_TagString: Untagged
@@ -550,33 +624,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CombatantAttackRange
   combatant: {fileID: 0}
---- !u!50 &8044114806061618699
-Rigidbody2D:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8194450942004621111}
-  m_BodyType: 0
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_GravityScale: 0
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 0
 --- !u!1001 &5500103839191059544
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -757,6 +804,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 54156225594eb544692f7dc3bba15a12, type: 2}
+    - target: {fileID: 2473209541765219032, guid: 6bb8de797b6370549aa5e102ed9e4f2a, type: 3}
+      propertyPath: m_SortingOrder
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 3144984959327387803, guid: 6bb8de797b6370549aa5e102ed9e4f2a, type: 3}
       propertyPath: m_Sprite
       value: 

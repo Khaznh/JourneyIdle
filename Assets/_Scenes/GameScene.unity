@@ -167,44 +167,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2814938347272915695, guid: f2ac1c07e469b23428449b3d9eea5a5d, type: 3}
-      propertyPath: attack
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 2814938347272915695, guid: f2ac1c07e469b23428449b3d9eea5a5d, type: 3}
-      propertyPath: critRate
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 2814938347272915695, guid: f2ac1c07e469b23428449b3d9eea5a5d, type: 3}
-      propertyPath: bonusAttackIncrease
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 5169652807627899329, guid: f2ac1c07e469b23428449b3d9eea5a5d, type: 3}
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
-    - target: {fileID: 5169652807627899329, guid: f2ac1c07e469b23428449b3d9eea5a5d, type: 3}
-      propertyPath: m_TagString
-      value: Player
-      objectReference: {fileID: 0}
-    - target: {fileID: 7928254767384170112, guid: f2ac1c07e469b23428449b3d9eea5a5d, type: 3}
-      propertyPath: m_SortingOrder
-      value: 2
-      objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 8044114806061618699, guid: f2ac1c07e469b23428449b3d9eea5a5d, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 5169652807627899329, guid: f2ac1c07e469b23428449b3d9eea5a5d, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 496626013}
-    - targetCorrespondingSourceObject: {fileID: 5169652807627899329, guid: f2ac1c07e469b23428449b3d9eea5a5d, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 496626018}
-    - targetCorrespondingSourceObject: {fileID: 5169652807627899329, guid: f2ac1c07e469b23428449b3d9eea5a5d, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 496626014}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f2ac1c07e469b23428449b3d9eea5a5d, type: 3}
 --- !u!1 &169531632
 GameObject:
@@ -1593,68 +1563,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &496626009 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5169652807627899329, guid: f2ac1c07e469b23428449b3d9eea5a5d, type: 3}
-  m_PrefabInstance: {fileID: 37716251}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &496626013
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 496626009}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dbc51ae00a7938c46a119d1bc0ed675f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerEntity
-  playerCombatant: {fileID: 0}
-  rb: {fileID: 0}
-  currentEncounterType: 0
-  moveSpeed: 50
---- !u!50 &496626014
-Rigidbody2D:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 496626009}
-  m_BodyType: 0
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_GravityScale: 0
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 0
---- !u!114 &496626018
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 496626009}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 97fecad90cbe9114a872bc3562954a1e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerManager
-  playerCombatant: {fileID: 0}
-  playerEntity: {fileID: 0}
 --- !u!1 &511831355
 GameObject:
   m_ObjectHideFlags: 0

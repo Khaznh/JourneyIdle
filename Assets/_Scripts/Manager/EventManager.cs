@@ -20,6 +20,7 @@ public class EventManager : Singleton<EventManager>
     public event Action<EncounterType> OnEncounterShowUI;
     public event Action OnEncounterEnd;
     public event Action OnAngel;
+    public event Action<MenuType> OnMenuUIClick;
 
     protected override void Awake()
     {
@@ -100,5 +101,10 @@ public class EventManager : Singleton<EventManager>
     public void OnAngelEvent() 
     {
         OnAngel?.Invoke();
+    }
+
+    public void OnMenuUIClickEvent(MenuType menuType)
+    {
+        OnMenuUIClick?.Invoke(menuType);
     }
 }

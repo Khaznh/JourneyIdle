@@ -13,18 +13,28 @@ public class UIController : Singleton<UIController>
     [SerializeField] private GameObject camp;
     [SerializeField] private GameObject angel;
 
+    [Header("Menu type Screen")]
+    [SerializeField] private GameObject equipmentScreen;
+
+    [Header("Equipment")]
+    [SerializeField] private GameObject equipmentDetailsScreen;
+
     private Stack<GameObject> screenStack = new Stack<GameObject>();
 
     private void Start()
     {
         EventManager.Instance.OnChoose3Perk += ShowChoosePerkScreen;
         EventManager.Instance.OnEncounterShowUI += SpawnEncounterUI;
+        EventManager.Instance.OnMenuUIClick += SpawnMenuTypeScreen;
+        EventManager.Instance.OnWeaponDetail += SpawnEquipmentDetails;
     }
 
     private void OnDestroy()
     {
         EventManager.Instance.OnChoose3Perk -= ShowChoosePerkScreen;
         EventManager.Instance.OnEncounterShowUI -= SpawnEncounterUI;
+        EventManager.Instance.OnMenuUIClick -= SpawnMenuTypeScreen;
+        EventManager.Instance.OnWeaponDetail -= SpawnEquipmentDetails;
     }
 
     private void ShowChoosePerkScreen(List<PerkData> perkList)
@@ -59,13 +69,34 @@ public class UIController : Singleton<UIController>
         switch (encounterType)
         {
             case EncounterType.Camp:
-                GameObject campIns= AddScreen(camp);
+                GameObject campIns = AddScreen(camp);
                 campIns.transform.SetAsFirstSibling();
                 break;
             case EncounterType.Angel:
                 GameObject angelIns = AddScreen(angel);
                 break;
         }
+    }
+
+    private void SpawnMenuTypeScreen(MenuType menuType)
+    {
+        switch (menuType)
+        {
+            case MenuType.Equipment:
+                RemoveScreen();
+                GameObject equipIns = AddScreen(equipmentScreen);
+                equipIns.transform.SetAsFirstSibling();
+                break;
+            case MenuType.Battle:
+                RemoveScreen(); 
+                break;
+        }
+    }
+
+    private void SpawnEquipmentDetails(int id, EquipmentRaity equipmentRaity)
+    {
+        GameObject screen = AddScreen(equipmentDetailsScreen);
+        screen.GetComponent<EquipmentDetailUI>().Init(id, equipmentRaity);
     }
 
     public GameObject AddScreen(GameObject prefab)

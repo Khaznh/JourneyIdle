@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 948b1bf293e98554280f6fe4a5c2ca7b, type: 3}
+  m_Name: Shadow Hood
+  m_EditorClassIdentifier: Assembly-CSharp::EquipmentSO
+  id: 3
+  equipmentName: Shadow Hood
+  equipmentType: 3
+  equipmentIcon: {fileID: 21300000, guid: cd648c57a0798fc479b39ab6ce763814, type: 3}
+  statChanges:
+  - raity: 1
+    listStatChanges:
+    - type: 0
+      number: 8
+  equipmentEffects: []

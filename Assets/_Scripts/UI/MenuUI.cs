@@ -20,11 +20,27 @@ public class MenuUI : MonoBehaviour
     {
         SpawnMenuUI();
         EventManager.Instance.OnMenuUIClick += ShowFocus;
+        Init();
     }
 
     private void OnDisable()
     {
         EventManager.Instance.OnMenuUIClick -= ShowFocus;
+    }
+
+    private void Init()
+    {
+        foreach (GameObject go in insList)
+        {
+            MenuItemHudUI menuItemHudUI = go.GetComponent<MenuItemHudUI>();
+            if (menuItemHudUI.menuType != MenuType.Battle)
+            {
+                continue;
+            }
+
+            menuItemHudUI.Click();
+            break;
+        }
     }
 
     private void ShowFocus(MenuType menuType)

@@ -32,6 +32,12 @@ public class EquipmentScreenUI : MonoBehaviour
     {
         SpawnPlayerEquipment();
         EventManager.Instance.OnWeaponChange += ChangeEquipment;
+
+        ChangeEquipment(EquipmentManager.Instance.currentWeapon.equipmentID, EquipmentManager.Instance.currentWeapon.ownRaity);
+        ChangeEquipment(EquipmentManager.Instance.currentAmmor.equipmentID, EquipmentManager.Instance.currentAmmor.ownRaity);
+        ChangeEquipment(EquipmentManager.Instance.currentHelmet.equipmentID, EquipmentManager.Instance.currentHelmet.ownRaity);
+        ChangeEquipment(EquipmentManager.Instance.currentShield.equipmentID, EquipmentManager.Instance.currentShield.ownRaity);
+        ChangeEquipment(EquipmentManager.Instance.currentSubItem.equipmentID, EquipmentManager.Instance.currentSubItem.ownRaity);
     }
 
     private void OnDisable()
@@ -51,6 +57,11 @@ public class EquipmentScreenUI : MonoBehaviour
 
     private void ChangeEquipment(int id, EquipmentRaity equipmentRaity)
     {
+        if (id == 0 || equipmentRaity == EquipmentRaity.None)
+        {
+            return;
+        }
+
         Transform changeTransform;
         EquipmentSO equipmentSO = EquipmentManager.Instance.GetEquipmentByID(id);
 

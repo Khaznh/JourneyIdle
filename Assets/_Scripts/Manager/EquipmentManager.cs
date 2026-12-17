@@ -8,17 +8,24 @@ public class EquipmentManager : Singleton<EquipmentManager>
 
     public List<OwnEquipment> playerEquipments;
 
-    //public EquipmentSO currentWeapon;
-    //public EquipmentSO currentAmmor;
-    //public EquipmentSO currentHelmet;
-    //public EquipmentSO currentShield;
-    //public EquipmentSO currentSubItem;
+    public OwnEquipment currentWeapon;
+    public OwnEquipment currentAmmor;
+    public OwnEquipment currentHelmet;
+    public OwnEquipment currentShield;
+    public OwnEquipment currentSubItem;
+
+    private string equippedWeapon = "Equipped_Weapon";
+    private string equippedAmmor = "Equipped_Ammor";
+    private string equippedHelmet = "Equipped_Helmet";
+    private string equippedShield = "Equipped_Shield";
+    private string equippedSubItem = "Equipped_SubItem";
 
     protected override void Awake()
     {
         base.Awake();
 
         DontDestroyOnLoad(gameObject);
+        LoadEquipment();
     }
 
     public List<int> GetEquipmentIDsByRaity(EquipmentRaity targetRaity)
@@ -56,7 +63,95 @@ public class EquipmentManager : Singleton<EquipmentManager>
 
     public void ChangeCurrentEquipments(int id, EquipmentRaity equipmentRaity)
     {
+        if (id == 0 || equipmentRaity == EquipmentRaity.None)
+        {
+            return;
+        }
+
         EventManager.Instance.OnWeaponChangeEvent(id, equipmentRaity);
+        SaveEquipment(id, equipmentRaity);
+    }
+
+    private void LoadEquipment()
+    {
+        LoadSlot(equippedWeapon, EquipmentType.Weapon);
+        LoadSlot(equippedAmmor, EquipmentType.Ammor);
+        LoadSlot(equippedHelmet, EquipmentType.Helmet);
+        LoadSlot(equippedShield, EquipmentType.Shield);
+        LoadSlot(equippedSubItem, EquipmentType.SubItem);
+    }
+
+    private void LoadSlot(string key, EquipmentType type)
+    {
+        string data = PlayerPrefs.GetString(key, "");
+        if (string.IsNullOrEmpty(data)) return;
+
+        string[] parts = data.Split('_');
+        if (parts.Length != 2) return;
+
+        if (int.TryParse(parts[0], out int id) &&
+            Enum.TryParse(parts[1], out EquipmentRaity raity))
+        {
+            if (raity == EquipmentRaity.None) return;
+
+            switch (type)
+            {
+                case EquipmentType.Weapon:
+                    currentWeapon.equipmentID = id;
+                    currentWeapon.ownRaity = raity;
+                    break;
+                case EquipmentType.Ammor:
+                    currentAmmor.equipmentID = id;
+                    currentAmmor.ownRaity = raity;
+                    break;
+                case EquipmentType.Helmet:
+                    currentHelmet.equipmentID = id;
+                    currentHelmet.ownRaity = raity;
+                    break;
+                case EquipmentType.Shield:
+                    currentShield.equipmentID = id;
+                    currentShield.ownRaity = raity;
+                    break;
+                case EquipmentType.SubItem:
+                    currentSubItem.equipmentID = id;
+                    currentSubItem.ownRaity = raity;
+                    break;
+            }
+        }
+    }
+
+    private void SaveEquipment(int id, EquipmentRaity equipmentRaity)
+    {
+        EquipmentSO equipmentSO = GetEquipmentByID(id);
+
+        switch (equipmentSO.equipmentType)
+        {
+            case EquipmentType.Weapon:
+                currentWeapon.equipmentID = id;
+                currentWeapon.ownRaity = equipmentRaity;
+                PlayerPrefs.SetString(equippedWeapon, $"{id}_{equipmentRaity}");
+                break;
+            case EquipmentType.Ammor:
+                currentAmmor.equipmentID = id;
+                currentAmmor.ownRaity = equipmentRaity;
+                PlayerPrefs.SetString(equippedAmmor, $"{id}_{equipmentRaity}");
+                break;
+            case EquipmentType.Helmet:
+                currentHelmet.equipmentID = id;
+                currentHelmet.ownRaity = equipmentRaity;
+                PlayerPrefs.SetString(equippedHelmet, $"{id}_{equipmentRaity}");
+                break;
+            case EquipmentType.Shield:
+                currentShield.equipmentID = id;
+                currentShield.ownRaity = equipmentRaity;
+                PlayerPrefs.SetString(equippedShield, $"{id}_{equipmentRaity}");
+                break;
+            case EquipmentType.SubItem:
+                currentSubItem.equipmentID = id;
+                currentSubItem.ownRaity = equipmentRaity;
+                PlayerPrefs.SetString(equippedSubItem, $"{id}_{equipmentRaity}");
+                break;
+        }
     }
 }
 

@@ -1786,11 +1786,6 @@ MonoBehaviour:
     ownRaity: 1
   - equipmentID: 5
     ownRaity: 1
-  currentWeapon: {fileID: 0}
-  currentAmmor: {fileID: 0}
-  currentHelmet: {fileID: 0}
-  currentShield: {fileID: 0}
-  currentSubItem: {fileID: 0}
 --- !u!1 &1982870056
 GameObject:
   m_ObjectHideFlags: 0
@@ -1872,6 +1867,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2060668718361805154, guid: 7bfd5a74adb49c943936f6cf30d79e63, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3049100445647686214, guid: 7bfd5a74adb49c943936f6cf30d79e63, type: 3}
+      propertyPath: health
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 3049100445647686214, guid: 7bfd5a74adb49c943936f6cf30d79e63, type: 3}
+      propertyPath: defense
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []

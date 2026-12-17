@@ -48,6 +48,24 @@ public class EquipmentDetailUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI legText;
     [SerializeField] private TextMeshProUGUI mythicText;
 
+    [Header("Label")]
+    [SerializeField] private Image bg;
+    [SerializeField] private Image deco;
+    [SerializeField] private TextMeshProUGUI labelTxt;
+
+    [SerializeField] private Color commonBG;
+    [SerializeField] private Color commonDeco;
+    [SerializeField] private Color uncommonBG;
+    [SerializeField] private Color uncommonDeco;
+    [SerializeField] private Color rareBG;
+    [SerializeField] private Color rareDeco;
+    [SerializeField] private Color epicBG;
+    [SerializeField] private Color epicDeco;
+    [SerializeField] private Color legBG;
+    [SerializeField] private Color legDeco;
+    [SerializeField] private Color mythicBG;
+    [SerializeField] private Color mythicDeco;
+
     public void Init(int id, EquipmentRaity equipmentRaity)
     {
         currentEquipment = EquipmentManager.Instance.GetEquipmentByID(id);
@@ -56,6 +74,7 @@ public class EquipmentDetailUI : MonoBehaviour
         SpawnStat(currentEquipment.statChanges);
         SpawnFrame();
         SpawnEff();
+        ChangeLabel();
     }
 
     private void SpawnEff()
@@ -120,6 +139,12 @@ public class EquipmentDetailUI : MonoBehaviour
         }
 
         GameObject ins = Instantiate(prefabUse, spawnTransform);
+
+        if (ins.TryGetComponent(out Button but))
+        {
+            Destroy(but);
+        }
+
         WeaponCellUI wpcUI = ins.GetComponent<WeaponCellUI>();
         wpcUI.weaponIcon.sprite = currentEquipment.equipmentIcon;
 
@@ -210,8 +235,8 @@ public class EquipmentDetailUI : MonoBehaviour
             }
             statEquipmentDetail.statIncrease.text = "+" + listStatChanges[0].number;
         }
-    
-        
+
+
     }
 
     private void SetEffectLockState(Image targetImg, EquipmentRaity requiredRaity, EquipmentRaity currentRaity)
@@ -219,8 +244,51 @@ public class EquipmentDetailUI : MonoBehaviour
         targetImg.sprite = currentRaity >= requiredRaity ? unlockSpr : lockSpr;
     }
 
+    private void ChangeLabel()
+    {
+        switch (currentEquipmentRaity)
+        {
+            case EquipmentRaity.Common:
+                bg.color = commonBG;
+                deco.color = commonDeco;
+                labelTxt.text = "Common";
+                break;
+            case EquipmentRaity.Uncommon:
+                bg.color = uncommonBG;
+                deco.color = uncommonDeco;
+                labelTxt.text = "Uncommon";
+                break;
+            case EquipmentRaity.Rare:
+                bg.color = rareBG;
+                deco.color = rareDeco;
+                labelTxt.text = "Rare";
+                break;
+            case EquipmentRaity.Epic:
+                bg.color = epicBG;
+                deco.color = epicDeco;
+                labelTxt.text = "Epic";
+                break;
+            case EquipmentRaity.Legendary:
+                bg.color = legBG;
+                deco.color = legDeco;
+                labelTxt.text = "Legendary";
+                break;
+            case EquipmentRaity.Mythic:
+                bg.color = mythicBG;
+                deco.color = mythicDeco;
+                labelTxt.text = "Mythic";
+                break;
+        }
+    }
+
     public void Close()
     {
         UIController.Instance.RemoveScreen();
+    }
+
+    public void Equip()
+    {
+        EquipmentManager.Instance.ChangeCurrentEquipments(currentEquipment.id, currentEquipmentRaity);
+        Close();
     }
 }

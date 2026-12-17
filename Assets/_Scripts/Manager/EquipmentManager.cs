@@ -8,11 +8,11 @@ public class EquipmentManager : Singleton<EquipmentManager>
 
     public List<OwnEquipment> playerEquipments;
 
-    public EquipmentSO currentWeapon;
-    public EquipmentSO currentAmmor;
-    public EquipmentSO currentHelmet;
-    public EquipmentSO currentShield;
-    public EquipmentSO currentSubItem;
+    //public EquipmentSO currentWeapon;
+    //public EquipmentSO currentAmmor;
+    //public EquipmentSO currentHelmet;
+    //public EquipmentSO currentShield;
+    //public EquipmentSO currentSubItem;
 
     protected override void Awake()
     {
@@ -52,6 +52,11 @@ public class EquipmentManager : Singleton<EquipmentManager>
         }
 
         return null;
+    }
+
+    public void ChangeCurrentEquipments(int id, EquipmentRaity equipmentRaity)
+    {
+        EventManager.Instance.OnWeaponChangeEvent(id, equipmentRaity);
     }
 }
 

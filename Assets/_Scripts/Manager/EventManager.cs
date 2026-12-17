@@ -22,6 +22,7 @@ public class EventManager : Singleton<EventManager>
     public event Action OnAngel;
     public event Action<MenuType> OnMenuUIClick;
     public event Action<int, EquipmentRaity> OnWeaponDetail;
+    public event Action<int, EquipmentRaity> OnWeaponChange;
 
     protected override void Awake()
     {
@@ -112,5 +113,10 @@ public class EventManager : Singleton<EventManager>
     public void OnWeaponDetailEvent(int id, EquipmentRaity equipmentRaity)
     {
         OnWeaponDetail?.Invoke(id, equipmentRaity);
+    }
+
+    public void OnWeaponChangeEvent(int id, EquipmentRaity equipmentRaity)
+    {
+        OnWeaponChange.Invoke(id, equipmentRaity);
     }
 }

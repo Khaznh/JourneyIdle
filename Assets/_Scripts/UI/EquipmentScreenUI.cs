@@ -21,9 +21,22 @@ public class EquipmentScreenUI : MonoBehaviour
 
     [SerializeField] private Transform wareHouseContent;
 
+    [Header("CurrentEquipment")]
+    [SerializeField] private Transform weaponCurrentTransform;
+    [SerializeField] private Transform ammorCurrentTransform;
+    [SerializeField] private Transform helmetCurrentTransform;
+    [SerializeField] private Transform shieldCurrentTransform;
+    [SerializeField] private Transform subItemCurrentTransform;
+
     private void OnEnable()
     {
         SpawnPlayerEquipment();
+        EventManager.Instance.OnWeaponChange += ChangeEquipment;
+    }
+
+    private void OnDisable()
+    {
+        EventManager.Instance.OnWeaponChange -= ChangeEquipment;
     }
 
     private void SpawnPlayerEquipment()
@@ -36,12 +49,93 @@ public class EquipmentScreenUI : MonoBehaviour
         SpawnWeapon(EquipmentRaity.Common);
     }
 
+    private void ChangeEquipment(int id, EquipmentRaity equipmentRaity)
+    {
+        Transform changeTransform;
+        EquipmentSO equipmentSO = EquipmentManager.Instance.GetEquipmentByID(id);
+
+        switch (equipmentSO.equipmentType)
+        {
+            case EquipmentType.Weapon:
+                changeTransform = weaponCurrentTransform;
+                break;
+            case EquipmentType.Ammor:
+                changeTransform = ammorCurrentTransform;
+                break;
+            case EquipmentType.Helmet:
+                changeTransform = helmetCurrentTransform;
+                break;
+            case EquipmentType.Shield:
+                changeTransform = shieldCurrentTransform;
+                break;
+            case EquipmentType.SubItem:
+                changeTransform = subItemCurrentTransform;
+                break;
+            case EquipmentType.None:
+            default:
+                return;
+        }
+
+        foreach (Transform t in changeTransform)
+        {
+            Destroy(t.gameObject);
+        }
+
+        GameObject prefabUse = null;
+
+        switch (equipmentRaity)
+        {
+            case EquipmentRaity.Common:
+                prefabUse = weaponCellCommon;
+                break;
+            case EquipmentRaity.Uncommon:
+                prefabUse = weaponCellUncommon;
+                break;
+            case EquipmentRaity.Rare:
+                prefabUse = weaponCellRare;
+                break;
+            case EquipmentRaity.Epic:
+                prefabUse = weaponCellEpic;
+                break;
+            case EquipmentRaity.Legendary:
+                prefabUse = weaponCellLegendary;
+                break;
+            case EquipmentRaity.Mythic:
+                prefabUse = weaponCellMythic;
+                break;
+        }
+
+        GameObject ins = Instantiate(prefabUse, changeTransform);
+        WeaponCellUI wpcUI = ins.GetComponent<WeaponCellUI>();
+        wpcUI.weaponIcon.sprite = equipmentSO.equipmentIcon;
+
+        switch (equipmentSO.equipmentType)
+        {
+            case EquipmentType.Weapon:
+                wpcUI.weaponType.sprite = weaponType;
+                break;
+            case EquipmentType.Ammor:
+                wpcUI.weaponType.sprite = ammorType;
+                break;
+            case EquipmentType.Helmet:
+                wpcUI.weaponType.sprite = helmetType;
+                break;
+            case EquipmentType.Shield:
+                wpcUI.weaponType.sprite = shieldType;
+                break;
+            case EquipmentType.SubItem:
+                wpcUI.weaponType.sprite = subItemType;
+                break;
+        }
+    }
+
     private void SpawnWeapon(EquipmentRaity targetRaity)
     {
         List<int> ids = new();
         List<EquipmentSO> equipmentSOs = new();
 
         ids = EquipmentManager.Instance.GetEquipmentIDsByRaity(targetRaity);
+        ids.Sort();
 
         foreach (int id in ids)
         {

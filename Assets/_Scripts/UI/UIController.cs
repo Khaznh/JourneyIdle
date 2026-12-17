@@ -93,10 +93,10 @@ public class UIController : Singleton<UIController>
         }
     }
 
-    private void SpawnEquipmentDetails(int id, EquipmentRaity equipmentRaity)
+    private void SpawnEquipmentDetails(int id, EquipmentRaity equipmentRaity, bool isEquip)
     {
         GameObject screen = AddScreen(equipmentDetailsScreen);
-        screen.GetComponent<EquipmentDetailUI>().Init(id, equipmentRaity);
+        screen.GetComponent<EquipmentDetailUI>().Init(id, equipmentRaity, isEquip);
     }
 
     public GameObject AddScreen(GameObject prefab)

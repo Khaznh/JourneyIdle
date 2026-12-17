@@ -72,6 +72,42 @@ public class EquipmentManager : Singleton<EquipmentManager>
         SaveEquipment(id, equipmentRaity);
     }
 
+    public void RemoveCurrentEquipments(int id, EquipmentRaity equipmentRaity)
+    {
+        EquipmentSO equipmentSO = GetEquipmentByID(id);
+
+        switch (equipmentSO.equipmentType)
+        {
+            case EquipmentType.Weapon:
+                currentWeapon.equipmentID = 0;
+                currentWeapon.ownRaity = EquipmentRaity.None;
+                PlayerPrefs.SetString(equippedWeapon, $"");
+                break;
+            case EquipmentType.Ammor:
+                currentAmmor.equipmentID = 0;
+                currentAmmor.ownRaity = EquipmentRaity.None;
+                PlayerPrefs.SetString(equippedAmmor, $"");
+                break;
+            case EquipmentType.Helmet:
+                currentHelmet.equipmentID = 0;
+                currentHelmet.ownRaity = EquipmentRaity.None;
+                PlayerPrefs.SetString(equippedHelmet, $"");
+                break;
+            case EquipmentType.Shield:
+                currentShield.equipmentID = 0;
+                currentShield.ownRaity = EquipmentRaity.None;
+                PlayerPrefs.SetString(equippedShield, $"");
+                break;
+            case EquipmentType.SubItem:
+                currentSubItem.equipmentID = 0;
+                currentSubItem.ownRaity = EquipmentRaity.None;
+                PlayerPrefs.SetString(equippedSubItem, $"");
+                break;
+        }
+
+        EventManager.Instance.OnWeaponUnequipEvent(equipmentSO.equipmentType);
+    }
+
     private void LoadEquipment()
     {
         LoadSlot(equippedWeapon, EquipmentType.Weapon);

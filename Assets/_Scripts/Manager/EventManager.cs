@@ -21,8 +21,9 @@ public class EventManager : Singleton<EventManager>
     public event Action OnEncounterEnd;
     public event Action OnAngel;
     public event Action<MenuType> OnMenuUIClick;
-    public event Action<int, EquipmentRaity> OnWeaponDetail;
+    public event Action<int, EquipmentRaity, bool> OnWeaponDetail;
     public event Action<int, EquipmentRaity> OnWeaponChange;
+    public event Action<EquipmentType> OnWeaponUnequip;
 
     protected override void Awake()
     {
@@ -110,13 +111,18 @@ public class EventManager : Singleton<EventManager>
         OnMenuUIClick?.Invoke(menuType);
     }
     
-    public void OnWeaponDetailEvent(int id, EquipmentRaity equipmentRaity)
+    public void OnWeaponDetailEvent(int id, EquipmentRaity equipmentRaity, bool isEquip)
     {
-        OnWeaponDetail?.Invoke(id, equipmentRaity);
+        OnWeaponDetail?.Invoke(id, equipmentRaity, isEquip);
     }
 
     public void OnWeaponChangeEvent(int id, EquipmentRaity equipmentRaity)
     {
-        OnWeaponChange.Invoke(id, equipmentRaity);
+        OnWeaponChange?.Invoke(id, equipmentRaity);
+    }
+
+    public void OnWeaponUnequipEvent(EquipmentType equipmentType)
+    {
+        OnWeaponUnequip?.Invoke(equipmentType);
     }
 }

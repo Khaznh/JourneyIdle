@@ -1786,6 +1786,23 @@ MonoBehaviour:
     ownRaity: 1
   - equipmentID: 5
     ownRaity: 1
+  - equipmentID: 5
+    ownRaity: 1
+  currentWeapon:
+    equipmentID: 0
+    ownRaity: 0
+  currentAmmor:
+    equipmentID: 0
+    ownRaity: 0
+  currentHelmet:
+    equipmentID: 0
+    ownRaity: 0
+  currentShield:
+    equipmentID: 0
+    ownRaity: 0
+  currentSubItem:
+    equipmentID: 0
+    ownRaity: 0
 --- !u!1 &1982870056
 GameObject:
   m_ObjectHideFlags: 0

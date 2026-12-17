@@ -32,6 +32,7 @@ public class EquipmentScreenUI : MonoBehaviour
     {
         SpawnPlayerEquipment();
         EventManager.Instance.OnWeaponChange += ChangeEquipment;
+        EventManager.Instance.OnWeaponUnequip += RemoveEquipment;
 
         ChangeEquipment(EquipmentManager.Instance.currentWeapon.equipmentID, EquipmentManager.Instance.currentWeapon.ownRaity);
         ChangeEquipment(EquipmentManager.Instance.currentAmmor.equipmentID, EquipmentManager.Instance.currentAmmor.ownRaity);
@@ -43,6 +44,7 @@ public class EquipmentScreenUI : MonoBehaviour
     private void OnDisable()
     {
         EventManager.Instance.OnWeaponChange -= ChangeEquipment;
+        EventManager.Instance.OnWeaponUnequip -= RemoveEquipment;
     }
 
     private void SpawnPlayerEquipment()
@@ -53,6 +55,35 @@ public class EquipmentScreenUI : MonoBehaviour
         SpawnWeapon(EquipmentRaity.Rare);
         SpawnWeapon(EquipmentRaity.Uncommon);
         SpawnWeapon(EquipmentRaity.Common);
+    }
+
+    private void RemoveEquipment(EquipmentType equipmentType)
+    {
+        Transform tempTrans = null;
+
+        switch (equipmentType)
+        {
+            case EquipmentType.Weapon:
+                tempTrans = weaponCurrentTransform;
+                break;
+            case EquipmentType.Ammor:
+                tempTrans = ammorCurrentTransform;
+                break;
+            case EquipmentType.Helmet:
+                tempTrans = helmetCurrentTransform;
+                break;
+            case EquipmentType.Shield:
+                tempTrans = shieldCurrentTransform;
+                break;
+            case EquipmentType.SubItem:
+                tempTrans = subItemCurrentTransform;
+                break;
+        }
+
+        foreach (Transform t in tempTrans)
+        {
+            Destroy(t.gameObject);
+        }
     }
 
     private void ChangeEquipment(int id, EquipmentRaity equipmentRaity)
@@ -138,6 +169,11 @@ public class EquipmentScreenUI : MonoBehaviour
                 wpcUI.weaponType.sprite = subItemType;
                 break;
         }
+
+        ins.GetComponent<Button>().onClick.AddListener(() =>
+        {
+            EventManager.Instance.OnWeaponDetailEvent(equipmentSO.id, equipmentRaity, false);
+        });
     }
 
     private void SpawnWeapon(EquipmentRaity targetRaity)
@@ -219,7 +255,7 @@ public class EquipmentScreenUI : MonoBehaviour
 
             ins.GetComponent<Button>().onClick.AddListener(() =>
             {
-                EventManager.Instance.OnWeaponDetailEvent(wpcUI.weaponID, wpcUI.raity);
+                EventManager.Instance.OnWeaponDetailEvent(wpcUI.weaponID, wpcUI.raity, true);
             });
         }
     }

@@ -6,8 +6,8 @@ using static UnityEditor.Progress;
 
 public class EquipmentDetailUI : MonoBehaviour
 {
-    private EquipmentSO currentEquipment;
-    private EquipmentRaity currentEquipmentRaity;
+    protected EquipmentSO currentEquipment;
+    protected EquipmentRaity currentEquipmentRaity;
 
     [Header("FrameItem")]
     [SerializeField] private GameObject frameCommon;
@@ -66,7 +66,10 @@ public class EquipmentDetailUI : MonoBehaviour
     [SerializeField] private Color mythicBG;
     [SerializeField] private Color mythicDeco;
 
-    public void Init(int id, EquipmentRaity equipmentRaity)
+    [SerializeField] private GameObject equipBtn;
+    [SerializeField] private GameObject unequipBtn;
+
+    public void Init(int id, EquipmentRaity equipmentRaity, bool isEquip)
     {
         currentEquipment = EquipmentManager.Instance.GetEquipmentByID(id);
         currentEquipmentRaity = equipmentRaity;
@@ -75,6 +78,15 @@ public class EquipmentDetailUI : MonoBehaviour
         SpawnFrame();
         SpawnEff();
         ChangeLabel();
+
+        if (isEquip)
+        {
+            equipBtn.SetActive(true);
+        }
+        else
+        {
+            unequipBtn.SetActive(true);
+        }
     }
 
     private void SpawnEff()
@@ -289,6 +301,12 @@ public class EquipmentDetailUI : MonoBehaviour
     public void Equip()
     {
         EquipmentManager.Instance.ChangeCurrentEquipments(currentEquipment.id, currentEquipmentRaity);
+        Close();
+    }
+
+    public void Unequip()
+    {
+        EquipmentManager.Instance.RemoveCurrentEquipments(currentEquipment.id, currentEquipmentRaity);
         Close();
     }
 }

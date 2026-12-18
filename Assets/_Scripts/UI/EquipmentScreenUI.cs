@@ -28,11 +28,19 @@ public class EquipmentScreenUI : MonoBehaviour
     [SerializeField] private Transform shieldCurrentTransform;
     [SerializeField] private Transform subItemCurrentTransform;
 
+    public List<OwnEquipment> showEquipment;
+
     private void OnEnable()
     {
-        SpawnPlayerEquipment();
         EventManager.Instance.OnWeaponChange += ChangeEquipment;
         EventManager.Instance.OnWeaponUnequip += RemoveEquipment;
+
+        SpawnWeapon(EquipmentRaity.Mythic);
+        SpawnWeapon(EquipmentRaity.Legendary);
+        SpawnWeapon(EquipmentRaity.Epic);
+        SpawnWeapon(EquipmentRaity.Rare);
+        SpawnWeapon(EquipmentRaity.Uncommon);
+        SpawnWeapon(EquipmentRaity.Common);
 
         ChangeEquipment(EquipmentManager.Instance.currentWeapon.equipmentID, EquipmentManager.Instance.currentWeapon.ownRaity);
         ChangeEquipment(EquipmentManager.Instance.currentAmmor.equipmentID, EquipmentManager.Instance.currentAmmor.ownRaity);
@@ -45,16 +53,6 @@ public class EquipmentScreenUI : MonoBehaviour
     {
         EventManager.Instance.OnWeaponChange -= ChangeEquipment;
         EventManager.Instance.OnWeaponUnequip -= RemoveEquipment;
-    }
-
-    private void SpawnPlayerEquipment()
-    {
-        SpawnWeapon(EquipmentRaity.Mythic);
-        SpawnWeapon(EquipmentRaity.Legendary);
-        SpawnWeapon(EquipmentRaity.Epic);
-        SpawnWeapon(EquipmentRaity.Rare);
-        SpawnWeapon(EquipmentRaity.Uncommon);
-        SpawnWeapon(EquipmentRaity.Common);
     }
 
     private void RemoveEquipment(EquipmentType equipmentType)
@@ -183,6 +181,8 @@ public class EquipmentScreenUI : MonoBehaviour
 
         ids = EquipmentManager.Instance.GetEquipmentIDsByRaity(targetRaity);
         ids.Sort();
+
+
 
         foreach (int id in ids)
         {

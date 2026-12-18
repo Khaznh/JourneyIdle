@@ -108,6 +108,53 @@ public class EquipmentManager : Singleton<EquipmentManager>
         EventManager.Instance.OnWeaponUnequipEvent(equipmentSO.equipmentType);
     }
 
+    public void ReplaceEquipment(int id, EquipmentRaity equipmentRaity)
+    {
+        RemoveCurrentEquipments(id, equipmentRaity);
+
+        ChangeCurrentEquipments(id,equipmentRaity);
+    }
+
+    public bool IsCurrentEquipmentEquiped(EquipmentType equipmentType)
+    {
+        switch (equipmentType)
+        {
+            case EquipmentType.Weapon:
+                if (currentWeapon.equipmentID == 0 && currentWeapon.ownRaity == EquipmentRaity.None)
+                {
+                    return false;
+                }
+                break;
+            case EquipmentType.Ammor:
+                if (currentAmmor.equipmentID == 0 && currentAmmor.ownRaity == EquipmentRaity.None)
+                {
+                    return false;
+                }
+                break;
+            case EquipmentType.Helmet:
+                if (currentHelmet.equipmentID == 0 && currentHelmet.ownRaity == EquipmentRaity.None)
+                {
+                    return false;
+                }
+                break;
+            case EquipmentType.Shield:
+                if (currentShield.equipmentID == 0 && currentShield.ownRaity == EquipmentRaity.None)
+                {
+                    return false;
+                }
+                break;
+            case EquipmentType.SubItem:
+                if (currentSubItem.equipmentID == 0 && currentSubItem.ownRaity == EquipmentRaity.None)
+                {
+                    return false;
+                }
+                break;
+
+        }
+
+        return true;
+    }
+
     private void LoadEquipment()
     {
         LoadSlot(equippedWeapon, EquipmentType.Weapon);

@@ -68,6 +68,7 @@ public class EquipmentDetailUI : MonoBehaviour
 
     [SerializeField] private GameObject equipBtn;
     [SerializeField] private GameObject unequipBtn;
+    [SerializeField] private GameObject replaceBtn;
 
     public void Init(int id, EquipmentRaity equipmentRaity, bool isEquip)
     {
@@ -79,9 +80,13 @@ public class EquipmentDetailUI : MonoBehaviour
         SpawnEff();
         ChangeLabel();
 
-        if (isEquip)
+        if (isEquip && !EquipmentManager.Instance.IsCurrentEquipmentEquiped(currentEquipment.equipmentType))
         {
             equipBtn.SetActive(true);
+        } 
+        else if (isEquip && EquipmentManager.Instance.IsCurrentEquipmentEquiped(currentEquipment.equipmentType))
+        {
+            replaceBtn.SetActive(true);
         }
         else
         {
@@ -307,6 +312,12 @@ public class EquipmentDetailUI : MonoBehaviour
     public void Unequip()
     {
         EquipmentManager.Instance.RemoveCurrentEquipments(currentEquipment.id, currentEquipmentRaity);
+        Close();
+    }
+
+    public void Replace()
+    {
+        EquipmentManager.Instance.ReplaceEquipment(currentEquipment.id, currentEquipmentRaity);
         Close();
     }
 }

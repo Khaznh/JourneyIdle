@@ -28,19 +28,12 @@ public class EquipmentScreenUI : MonoBehaviour
     [SerializeField] private Transform shieldCurrentTransform;
     [SerializeField] private Transform subItemCurrentTransform;
 
-    public List<OwnEquipment> showEquipment;
-
     private void OnEnable()
     {
         EventManager.Instance.OnWeaponChange += ChangeEquipment;
         EventManager.Instance.OnWeaponUnequip += RemoveEquipment;
-
-        SpawnWeapon(EquipmentRaity.Mythic);
-        SpawnWeapon(EquipmentRaity.Legendary);
-        SpawnWeapon(EquipmentRaity.Epic);
-        SpawnWeapon(EquipmentRaity.Rare);
-        SpawnWeapon(EquipmentRaity.Uncommon);
-        SpawnWeapon(EquipmentRaity.Common);
+        EventManager.Instance.OnEquipmentLoadInWarehouse += SpawnAllWarehouse;
+        SpawnAllWarehouse();
 
         ChangeEquipment(EquipmentManager.Instance.currentWeapon.equipmentID, EquipmentManager.Instance.currentWeapon.ownRaity);
         ChangeEquipment(EquipmentManager.Instance.currentAmmor.equipmentID, EquipmentManager.Instance.currentAmmor.ownRaity);
@@ -53,6 +46,7 @@ public class EquipmentScreenUI : MonoBehaviour
     {
         EventManager.Instance.OnWeaponChange -= ChangeEquipment;
         EventManager.Instance.OnWeaponUnequip -= RemoveEquipment;
+        EventManager.Instance.OnEquipmentLoadInWarehouse -= SpawnAllWarehouse;
     }
 
     private void RemoveEquipment(EquipmentType equipmentType)
@@ -174,17 +168,56 @@ public class EquipmentScreenUI : MonoBehaviour
         });
     }
 
-    private void SpawnWeapon(EquipmentRaity targetRaity)
+    private void SpawnWarehouse(EquipmentRaity targetRaity)
     {
-        List<int> ids = new();
+        List<int> idFromPlayerEquipments = new();
         List<EquipmentSO> equipmentSOs = new();
 
-        ids = EquipmentManager.Instance.GetEquipmentIDsByRaity(targetRaity);
-        ids.Sort();
+        idFromPlayerEquipments = EquipmentManager.Instance.GetEquipmentIDsByRaity(targetRaity);
+        idFromPlayerEquipments.Sort();
+
+        // Get shown OEPM
+        List<OwnEquipment> showEquipment = new();
+        List<int> showID = new();
+        foreach (int id in idFromPlayerEquipments)
+        {
+            OwnEquipment temp;
+            temp.equipmentID = id;
+            temp.ownRaity = targetRaity;
+            showEquipment.Add(temp);
+        }
+        if (showEquipment.Contains(EquipmentManager.Instance.currentWeapon))
+        {
+            int index = showEquipment.IndexOf(EquipmentManager.Instance.currentWeapon);
+            showEquipment.RemoveAt(index);
+        }
+        if (showEquipment.Contains(EquipmentManager.Instance.currentAmmor))
+        {
+            int index = showEquipment.IndexOf(EquipmentManager.Instance.currentAmmor);
+            showEquipment.RemoveAt(index);
+        }
+        if (showEquipment.Contains(EquipmentManager.Instance.currentHelmet))
+        {
+            int index = showEquipment.IndexOf(EquipmentManager.Instance.currentHelmet);
+            showEquipment.RemoveAt(index);
+        }
+        if (showEquipment.Contains(EquipmentManager.Instance.currentShield))
+        {
+            int index = showEquipment.IndexOf(EquipmentManager.Instance.currentShield);
+            showEquipment.RemoveAt(index);
+        }
+        if (showEquipment.Contains(EquipmentManager.Instance.currentSubItem))
+        {
+            int index = showEquipment.IndexOf(EquipmentManager.Instance.currentSubItem);
+            showEquipment.RemoveAt(index);
+        }
+        foreach (var item in showEquipment)
+        {
+            showID.Add(item.equipmentID);
+        }
 
 
-
-        foreach (int id in ids)
+        foreach (int id in showID) //idFromPlayerEquipments
         {
             EquipmentSO equipmentSO = EquipmentManager.Instance.GetEquipmentByID(id);
 
@@ -258,5 +291,20 @@ public class EquipmentScreenUI : MonoBehaviour
                 EventManager.Instance.OnWeaponDetailEvent(wpcUI.weaponID, wpcUI.raity, true);
             });
         }
+    }
+
+    private void SpawnAllWarehouse()
+    {
+        foreach (Transform t in wareHouseContent)
+        {
+            Destroy(t.gameObject);
+        }
+
+        SpawnWarehouse(EquipmentRaity.Mythic);
+        SpawnWarehouse(EquipmentRaity.Legendary);
+        SpawnWarehouse(EquipmentRaity.Epic);
+        SpawnWarehouse(EquipmentRaity.Rare);
+        SpawnWarehouse(EquipmentRaity.Uncommon);
+        SpawnWarehouse(EquipmentRaity.Common);
     }
 }

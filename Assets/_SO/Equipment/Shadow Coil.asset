@@ -22,3 +22,4 @@ MonoBehaviour:
     - type: 0
       number: 8
   equipmentEffects: []
+  weaponSprite: {fileID: 21300000, guid: 436322c5af846ca4f8427d4e55336233, type: 3}

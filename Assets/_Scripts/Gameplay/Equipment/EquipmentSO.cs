@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.UI;
 
 [CreateAssetMenu(menuName = "Equipment/Item")]
 public class EquipmentSO : ScriptableObject
@@ -17,6 +18,9 @@ public class EquipmentSO : ScriptableObject
     public List<StatChanges> statChanges;
 
     public List<EquipmentEffects> equipmentEffects;
+
+    [Header("")]
+    public Sprite weaponSprite;
 }
 
 public enum EquipmentType

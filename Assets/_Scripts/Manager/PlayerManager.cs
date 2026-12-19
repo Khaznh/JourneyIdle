@@ -5,6 +5,7 @@ public class PlayerManager : Singleton<PlayerManager>
     public Combatant playerCombatant;
     public PlayerEntity playerEntity;
     public BaseStats playerStats;
+    public PlayerSkin playerSkin;
 
     protected override void Awake()
     {
@@ -13,5 +14,6 @@ public class PlayerManager : Singleton<PlayerManager>
         playerCombatant = GetComponent<Combatant>();
         playerEntity = GetComponent<PlayerEntity>();
         playerStats = GetComponent<BaseStats>();
+        playerSkin = GetComponent<PlayerSkin>();
     }
 }

@@ -72,6 +72,7 @@ public class EquipmentManager : Singleton<EquipmentManager>
         ApplyAndSaveEquipment(id, equipmentRaity);
         EventManager.Instance.OnEquipmentLoadInWarehouseEvent();
         EventManager.Instance.OnCalcStatChangeByEquipmentEvent();
+        SkinManager.Instance.LoadSkin();
     }
 
     public void RemoveCurrentEquipments(int id, EquipmentRaity equipmentRaity)
@@ -110,6 +111,7 @@ public class EquipmentManager : Singleton<EquipmentManager>
         EventManager.Instance.OnWeaponUnequipEvent(equipmentSO.equipmentType);
         EventManager.Instance.OnEquipmentLoadInWarehouseEvent();
         EventManager.Instance.OnCalcStatChangeByEquipmentEvent();
+        SkinManager.Instance.LoadSkin();
     }
 
     public void ReplaceEquipment(int id, EquipmentRaity equipmentRaity)

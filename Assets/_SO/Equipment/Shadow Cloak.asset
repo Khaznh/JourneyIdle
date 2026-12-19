@@ -34,3 +34,4 @@ MonoBehaviour:
     effect: {fileID: 11400000, guid: 7aeac6265b2f33b4393b0b771a26f5b1, type: 2}
   - raity: 6
     effect: {fileID: 11400000, guid: 7aeac6265b2f33b4393b0b771a26f5b1, type: 2}
+  weaponSprite: {fileID: 21300000, guid: 2e8a4874f480b5c41bb0205a624a942f, type: 3}

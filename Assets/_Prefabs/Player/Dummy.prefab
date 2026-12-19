@@ -10,6 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 2060668718361805154}
   - component: {fileID: 3049100445647686214}
+  - component: {fileID: 768474863597979333}
+  - component: {fileID: 5261567014985396006}
   m_Layer: 0
   m_Name: Dummy
   m_TagString: Player
@@ -45,9 +47,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b2b7b90aae78e654483f1d897c2bab3f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
-  health: 10
+  health: 100
   attack: 10
-  defense: 100
+  defense: 0
   attackSpeed: 1
   evadeRate: 0
   counterRate: 0
@@ -64,9 +66,50 @@ MonoBehaviour:
   critMultiplierIncrease: 0
   lifeStealIncrease: 0
   bonusAttackIncrease: 0
+  bonesHealthIncrease: 0
   bonusAttackSpeedIncrease: 0
   bonusCritMultiplier: 0
   bonusCritRate: 0
+  equipmentHealthIncrease: 0
+  equipmentAttackIncrease: 0
+  equipmentDefenceIncrease: 0
+--- !u!114 &768474863597979333
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 947247631387187725}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 014e26d6ac5d91240ae09adeb69c93c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerSkin
+  axeSprite: {fileID: 2986200434147795004}
+  bluntSprite: {fileID: 472895267972450334}
+  swordSprite: {fileID: 472895267972450334}
+  spearSprite: {fileID: 8610047389406497394}
+  helmetSprite: {fileID: 4429603468282506686}
+  ammorSprite: {fileID: 4036645918288038916}
+  defaultWeapon: {fileID: 21300000, guid: d6883d6f0c825fa43931656caff74fec, type: 3}
+  defaultHelmet: {fileID: 0}
+  defaultAmmor: {fileID: 0}
+--- !u!114 &5261567014985396006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 947247631387187725}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97fecad90cbe9114a872bc3562954a1e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerManager
+  playerCombatant: {fileID: 0}
+  playerEntity: {fileID: 0}
+  playerStats: {fileID: 0}
+  playerSkin: {fileID: 0}
 --- !u!1001 &1477087308005360302
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -131,6 +174,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 54156225594eb544692f7dc3bba15a12, type: 2}
+    - target: {fileID: 700352298773521450, guid: 6bb8de797b6370549aa5e102ed9e4f2a, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1364490258822187696, guid: 6bb8de797b6370549aa5e102ed9e4f2a, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -208,6 +255,22 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: 54156225594eb544692f7dc3bba15a12, type: 2}
     - target: {fileID: 2068174616618772981, guid: 6bb8de797b6370549aa5e102ed9e4f2a, type: 3}
+      propertyPath: m_Size.x
+      value: 1.28
+      objectReference: {fileID: 0}
+    - target: {fileID: 2068174616618772981, guid: 6bb8de797b6370549aa5e102ed9e4f2a, type: 3}
+      propertyPath: m_Size.y
+      value: 1.28
+      objectReference: {fileID: 0}
+    - target: {fileID: 2068174616618772981, guid: 6bb8de797b6370549aa5e102ed9e4f2a, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: d6883d6f0c825fa43931656caff74fec, type: 3}
+    - target: {fileID: 2068174616618772981, guid: 6bb8de797b6370549aa5e102ed9e4f2a, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2068174616618772981, guid: 6bb8de797b6370549aa5e102ed9e4f2a, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 54156225594eb544692f7dc3bba15a12, type: 2}
@@ -251,6 +314,10 @@ PrefabInstance:
       propertyPath: m_SortingOrder
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 2956252472625393424, guid: 6bb8de797b6370549aa5e102ed9e4f2a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
     - target: {fileID: 3144984959327387803, guid: 6bb8de797b6370549aa5e102ed9e4f2a, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -587,12 +654,21 @@ PrefabInstance:
     m_RemovedGameObjects:
     - {fileID: 4372208264540549760, guid: 6bb8de797b6370549aa5e102ed9e4f2a, type: 3}
     - {fileID: 8293533388791326003, guid: 6bb8de797b6370549aa5e102ed9e4f2a, type: 3}
+    - {fileID: 3965970939133258416, guid: 6bb8de797b6370549aa5e102ed9e4f2a, type: 3}
+    - {fileID: 4154776048436586361, guid: 6bb8de797b6370549aa5e102ed9e4f2a, type: 3}
+    - {fileID: 5402439427796879774, guid: 6bb8de797b6370549aa5e102ed9e4f2a, type: 3}
+    - {fileID: 2187682185117463540, guid: 6bb8de797b6370549aa5e102ed9e4f2a, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 64891701, guid: 6bb8de797b6370549aa5e102ed9e4f2a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4199123897540891766}
   m_SourcePrefab: {fileID: 100100000, guid: 6bb8de797b6370549aa5e102ed9e4f2a, type: 3}
+--- !u!212 &472895267972450334 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 1364490258822187696, guid: 6bb8de797b6370549aa5e102ed9e4f2a, type: 3}
+  m_PrefabInstance: {fileID: 1477087308005360302}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1477087307943897499 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 64891701, guid: 6bb8de797b6370549aa5e102ed9e4f2a, type: 3}
@@ -611,8 +687,28 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnimationEventReceiver
   combatant: {fileID: 0}
+--- !u!212 &2986200434147795004 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 4399654467647758994, guid: 6bb8de797b6370549aa5e102ed9e4f2a, type: 3}
+  m_PrefabInstance: {fileID: 1477087308005360302}
+  m_PrefabAsset: {fileID: 0}
+--- !u!212 &4036645918288038916 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 3205057737569537706, guid: 6bb8de797b6370549aa5e102ed9e4f2a, type: 3}
+  m_PrefabInstance: {fileID: 1477087308005360302}
+  m_PrefabAsset: {fileID: 0}
+--- !u!212 &4429603468282506686 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 2956252472625393424, guid: 6bb8de797b6370549aa5e102ed9e4f2a, type: 3}
+  m_PrefabInstance: {fileID: 1477087308005360302}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &6811584475863220080 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5402121532304637406, guid: 6bb8de797b6370549aa5e102ed9e4f2a, type: 3}
+  m_PrefabInstance: {fileID: 1477087308005360302}
+  m_PrefabAsset: {fileID: 0}
+--- !u!212 &8610047389406497394 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 7134444457771878620, guid: 6bb8de797b6370549aa5e102ed9e4f2a, type: 3}
   m_PrefabInstance: {fileID: 1477087308005360302}
   m_PrefabAsset: {fileID: 0}

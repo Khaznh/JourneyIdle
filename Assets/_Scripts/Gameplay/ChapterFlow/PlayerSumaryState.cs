@@ -20,7 +20,7 @@ public class PlayerSumaryState : State
 
         if (GetTimeInState() > 4.5f)
         {
-            SceneManager.LoadScene("MenuScene");
+            FlowManager.Instance.ChangeScene("MenuScene");
         }
     }
 }

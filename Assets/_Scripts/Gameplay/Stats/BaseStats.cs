@@ -31,9 +31,15 @@ public class BaseStats : MonoBehaviour
 
     [Header("Encounter %")]
     public float bonusAttackIncrease;
+    public float bonesHealthIncrease;
     public float bonusAttackSpeedIncrease;
     public float bonusCritMultiplier;
     public float bonusCritRate;
+
+    [Header("Equipment")]
+    public int equipmentHealthIncrease;
+    public int equipmentAttackIncrease;
+    public int equipmentDefenceIncrease;
 
     public void ResetIncrease()
     {
@@ -48,19 +54,26 @@ public class BaseStats : MonoBehaviour
         lifeStealIncrease = 0f;
     }
 
+    public void ResetEquipmentStat()
+    {
+        equipmentAttackIncrease = 0; 
+        equipmentDefenceIncrease = 0; 
+        equipmentHealthIncrease = 0;
+    }
+
     public float GetHealth()
     {
-        return health * (1 + (healthIncrease / 100));
+        return health * (1 + ((healthIncrease) / 100)) + equipmentHealthIncrease;
     }
 
     public float GetAttack()
     {
-        return attack * (1 + ((attackIncrease + bonusAttackIncrease) / 100));
+        return attack * (1 + ((attackIncrease + bonusAttackIncrease) / 100)) + equipmentAttackIncrease;
     }
 
     public float GetDefense()
     {
-        return defense * (1 + (defenseIncrease / 100));
+        return defense * (1 + (defenseIncrease / 100)) + equipmentDefenceIncrease;
     }
 
     public float GetAttackSpeed()

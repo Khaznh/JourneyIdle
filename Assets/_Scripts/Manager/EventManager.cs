@@ -25,6 +25,8 @@ public class EventManager : Singleton<EventManager>
     public event Action<int, EquipmentRaity> OnWeaponChange;
     public event Action<EquipmentType> OnWeaponUnequip;
     public event Action OnEquipmentLoadInWarehouse;
+    public event Action OnSceneLoad;
+    public event Action OnCalcStatChangeByEquipment;
 
     protected override void Awake()
     {
@@ -130,5 +132,15 @@ public class EventManager : Singleton<EventManager>
     public void OnEquipmentLoadInWarehouseEvent()
     {
         OnEquipmentLoadInWarehouse?.Invoke();
+    }
+
+    public void OnSceneLoadEvent()
+    {
+        OnSceneLoad?.Invoke();
+    }
+
+    public void OnCalcStatChangeByEquipmentEvent()
+    {
+        OnCalcStatChangeByEquipment?.Invoke();
     }
 }

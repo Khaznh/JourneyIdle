@@ -3146,6 +3146,9 @@ MonoBehaviour:
   helmetCurrentTransform: {fileID: 6279901920104263751}
   shieldCurrentTransform: {fileID: 3400973278881552036}
   subItemCurrentTransform: {fileID: 1597374595692552579}
+  health: {fileID: 2682275884143738255}
+  attack: {fileID: 4828652740099416660}
+  defence: {fileID: 1157586714262321878}
 --- !u!1 &8185372057734804051
 GameObject:
   m_ObjectHideFlags: 0

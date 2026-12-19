@@ -1,4 +1,6 @@
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class FlowManager : Singleton<FlowManager>
 {
@@ -6,6 +8,21 @@ public class FlowManager : Singleton<FlowManager>
     {
         base.Awake();
         DontDestroyOnLoad(gameObject);
+    }
+
+    private void OnEnable()
+    {
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode loadSceneMode)
+    {
+        EventManager.Instance.OnSceneLoadEvent();
     }
 
     public void Pause()
@@ -16,5 +33,15 @@ public class FlowManager : Singleton<FlowManager>
     public void Resume()
     {
         Time.timeScale = 1f;
+    }
+
+    public void ChangeScene(string sceneName)
+    {
+        SceneManager.LoadScene(sceneName);
+    }
+
+    public string GetSceneName()
+    {
+        return SceneManager.GetActiveScene().name;
     }
 }

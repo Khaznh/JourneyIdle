@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -28,11 +29,17 @@ public class EquipmentScreenUI : MonoBehaviour
     [SerializeField] private Transform shieldCurrentTransform;
     [SerializeField] private Transform subItemCurrentTransform;
 
+    [Header("Stats text")]
+    [SerializeField] private TextMeshProUGUI health;
+    [SerializeField] private TextMeshProUGUI attack;
+    [SerializeField] private TextMeshProUGUI defence;
+
     private void OnEnable()
     {
         EventManager.Instance.OnWeaponChange += ChangeEquipment;
         EventManager.Instance.OnWeaponUnequip += RemoveEquipment;
         EventManager.Instance.OnEquipmentLoadInWarehouse += SpawnAllWarehouse;
+        EventManager.Instance.OnCalcStatChangeByEquipmentEvent();
         SpawnAllWarehouse();
 
         ChangeEquipment(EquipmentManager.Instance.currentWeapon.equipmentID, EquipmentManager.Instance.currentWeapon.ownRaity);
@@ -47,6 +54,13 @@ public class EquipmentScreenUI : MonoBehaviour
         EventManager.Instance.OnWeaponChange -= ChangeEquipment;
         EventManager.Instance.OnWeaponUnequip -= RemoveEquipment;
         EventManager.Instance.OnEquipmentLoadInWarehouse -= SpawnAllWarehouse;
+    }
+
+    private void Update()
+    {
+        health.text = PlayerManager.Instance.playerStats.GetHealth().ToString();
+        attack.text = PlayerManager.Instance.playerStats.GetAttack().ToString();
+        defence.text = PlayerManager.Instance.playerStats.GetDefense().ToString();
     }
 
     private void RemoveEquipment(EquipmentType equipmentType)
@@ -110,10 +124,7 @@ public class EquipmentScreenUI : MonoBehaviour
                 return;
         }
 
-        foreach (Transform t in changeTransform)
-        {
-            Destroy(t.gameObject);
-        }
+        RemoveEquipment(equipmentSO.equipmentType);
 
         GameObject prefabUse = null;
 
@@ -255,7 +266,7 @@ public class EquipmentScreenUI : MonoBehaviour
                 return;
         }
 
-        foreach(EquipmentSO equipment in equipmentSOs)
+        foreach (EquipmentSO equipment in equipmentSOs)
         {
             GameObject ins = Instantiate(prefabUse, wareHouseContent);
             WeaponCellUI wpcUI = ins.GetComponent<WeaponCellUI>();

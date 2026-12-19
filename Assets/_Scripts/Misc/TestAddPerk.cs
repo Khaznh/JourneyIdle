@@ -6,6 +6,6 @@ public class TestAddPerk : MonoBehaviour
 {
     public void Clicked()
     {
-        SceneManager.LoadScene("GameScene");
+        FlowManager.Instance.ChangeScene("GameScene");
     }
 }

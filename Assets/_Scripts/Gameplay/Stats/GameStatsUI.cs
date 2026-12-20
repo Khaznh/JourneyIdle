@@ -10,13 +10,17 @@ public class GameStatsUI : MonoBehaviour
     {
         EventManager.Instance.OnPerkAdded += PerkAdd;
         EventManager.Instance.OnAngel += Angel;
-        ShowData(PlayerManager.Instance.playerCombatant);
     }
 
     private void OnDisable()
     {
         EventManager.Instance.OnPerkAdded -= PerkAdd;
         EventManager.Instance.OnAngel -= Angel;
+    }
+
+    private void Start()
+    {
+        ShowData(PlayerManager.Instance.playerCombatant);
     }
 
     private void PerkAdd(string perkName, Combatant combatant)

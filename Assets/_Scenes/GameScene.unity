@@ -167,6 +167,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2814938347272915695, guid: f2ac1c07e469b23428449b3d9eea5a5d, type: 3}
+      propertyPath: health
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 2814938347272915695, guid: f2ac1c07e469b23428449b3d9eea5a5d, type: 3}
+      propertyPath: defense
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2814938347272915695, guid: f2ac1c07e469b23428449b3d9eea5a5d, type: 3}
+      propertyPath: critRate
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2814938347272915695, guid: f2ac1c07e469b23428449b3d9eea5a5d, type: 3}
+      propertyPath: attackSpeed
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5169652807627899329, guid: f2ac1c07e469b23428449b3d9eea5a5d, type: 3}
       propertyPath: m_Name
       value: Player

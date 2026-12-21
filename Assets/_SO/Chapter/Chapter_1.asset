@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a20af6e3fd58f554ab7ece055533ccf1, type: 3}
   m_Name: Chapter_1
   m_EditorClassIdentifier: Assembly-CSharp::ChapterData
+  chapterName: CHAPTER 1
   chapterData:
   - distanceFromPreviousNode: 5
     enemiesInNode:
@@ -27,3 +28,5 @@ MonoBehaviour:
   - distanceFromPreviousNode: 3
     enemiesInNode:
     - {fileID: 1144887563915493798, guid: 77813a78509d2e14a91e45f92fda097c, type: 3}
+  chapterSprite: {fileID: 4446666638731585993, guid: 5a8fd1dbf3e35754ca436cb9c1d7c7ee, type: 3}
+  isComplete: 1

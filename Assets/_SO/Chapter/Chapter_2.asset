@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a20af6e3fd58f554ab7ece055533ccf1, type: 3}
+  m_Name: Chapter_2
+  m_EditorClassIdentifier: Assembly-CSharp::ChapterData
+  chapterName: CHAPTER 2
+  chapterData:
+  - distanceFromPreviousNode: 5
+    enemiesInNode:
+    - {fileID: 1787964938211353581, guid: 11806ed0a2c8c684e8acfe0cba20d21a, type: 3}
+    - {fileID: 1787964938211353581, guid: 11806ed0a2c8c684e8acfe0cba20d21a, type: 3}
+    - {fileID: 1787964938211353581, guid: 11806ed0a2c8c684e8acfe0cba20d21a, type: 3}
+  - distanceFromPreviousNode: 5
+    enemiesInNode:
+    - {fileID: 8603722378973934002, guid: e16004f493fdfbc4f8916171833715cc, type: 3}
+  - distanceFromPreviousNode: 5
+    enemiesInNode:
+    - {fileID: 1144887563915493798, guid: 77813a78509d2e14a91e45f92fda097c, type: 3}
+  - distanceFromPreviousNode: 3
+    enemiesInNode:
+    - {fileID: 1144887563915493798, guid: 77813a78509d2e14a91e45f92fda097c, type: 3}
+  chapterSprite: {fileID: 6926980001305376703, guid: c3a7ba39aa4104442a87ab0bc5ca775e, type: 3}
+  isComplete: 0

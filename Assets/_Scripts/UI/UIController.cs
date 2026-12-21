@@ -15,6 +15,7 @@ public class UIController : Singleton<UIController>
 
     [Header("Menu type Screen")]
     [SerializeField] private GameObject equipmentScreen;
+    [SerializeField] private GameObject battleScreen;
 
     [Header("Equipment")]
     [SerializeField] private GameObject equipmentDetailsScreen;
@@ -88,7 +89,9 @@ public class UIController : Singleton<UIController>
                 equipIns.transform.SetAsFirstSibling();
                 break;
             case MenuType.Battle:
-                RemoveScreen(); 
+                RemoveScreen();
+                GameObject battleIns = AddScreen(battleScreen);
+                battleIns.transform.SetAsFirstSibling();
                 break;
         }
     }

@@ -1,6 +1,7 @@
 using NUnit.Framework;
 using System;
 using System.Collections.Generic;
+using UnityEditor.AdaptivePerformance.Editor;
 using UnityEngine;
 
 public class EventManager : Singleton<EventManager>
@@ -27,6 +28,9 @@ public class EventManager : Singleton<EventManager>
     public event Action OnEquipmentLoadInWarehouse;
     public event Action OnSceneLoad;
     public event Action OnCalcStatChangeByEquipment;
+    public event Action<ResourceType> OnResourceTypeChange;
+    public event Action<Trait> OnTraitDetail;
+    public event Action<Trait> OnTraitBuy;
 
     protected override void Awake()
     {
@@ -143,4 +147,19 @@ public class EventManager : Singleton<EventManager>
     {
         OnCalcStatChangeByEquipment?.Invoke();
     }
+
+    public void OnResourceTypeChangeEvent(ResourceType resourceType)
+    {
+        OnResourceTypeChange?.Invoke(resourceType);
+    }
+
+    public void OnTraitDetailEvent(Trait trait)
+    {
+        OnTraitDetail?.Invoke(trait);
+    }
+
+    public void OnTraitBuyEvent(Trait trait)
+    {
+        OnTraitBuy?.Invoke(trait);
+    } 
 }

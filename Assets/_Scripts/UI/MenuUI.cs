@@ -78,7 +78,7 @@ public class MenuUI : MonoBehaviour
         SpawnUI(MenuType.Equipment, equipment);
         SpawnUI(MenuType.Battle, battle);
 
-        if (ProgessionManager.Instance.isCompleteChapter1)
+        if (ProgessionManager.Instance.levelArchive != 0)
         {
             SpawnUI(MenuType.Magic, magic);
         }

@@ -9,6 +9,8 @@ public class BattleScreenUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI chapterName;
     [SerializeField] private Image chapterImg;
     [SerializeField] private Button chapterButton;
+    [SerializeField] private Button moreButton;
+    [SerializeField] private GameObject moreScreen;
 
     private void OnEnable()
     {
@@ -20,6 +22,11 @@ public class BattleScreenUI : MonoBehaviour
         {
             ChooseChapterManager.Instance.chooseChapterData = chapterData;
             FlowManager.Instance.ChangeScene("GameScene");
+        });
+
+        moreButton.onClick.AddListener(() => 
+        {
+            UIController.Instance.AddScreen(moreScreen);
         });
     }
 }

@@ -16,6 +16,7 @@ public class UIController : Singleton<UIController>
     [Header("Menu type Screen")]
     [SerializeField] private GameObject equipmentScreen;
     [SerializeField] private GameObject battleScreen;
+    [SerializeField] private GameObject upgradeScreen;
 
     [Header("Equipment")]
     [SerializeField] private GameObject equipmentDetailsScreen;
@@ -85,13 +86,21 @@ public class UIController : Singleton<UIController>
         {
             case MenuType.Equipment:
                 RemoveScreen();
+                RemoveScreen();
                 GameObject equipIns = AddScreen(equipmentScreen);
                 equipIns.transform.SetAsFirstSibling();
                 break;
             case MenuType.Battle:
                 RemoveScreen();
+                RemoveScreen();
                 GameObject battleIns = AddScreen(battleScreen);
                 battleIns.transform.SetAsFirstSibling();
+                break;
+            case MenuType.Upgrade:
+                RemoveScreen();
+                RemoveScreen();
+                GameObject upgradeIns = AddScreen(upgradeScreen);
+                upgradeIns.transform.SetAsFirstSibling();
                 break;
         }
     }
@@ -105,6 +114,13 @@ public class UIController : Singleton<UIController>
     public GameObject AddScreen(GameObject prefab)
     {
         GameObject screen = Instantiate(prefab, transform);
+        screenStack.Push(screen);
+        return screen;
+    }
+
+    public GameObject AddScreen(GameObject prefab, Transform t)
+    {
+        GameObject screen = Instantiate(prefab, t);
         screenStack.Push(screen);
         return screen;
     }

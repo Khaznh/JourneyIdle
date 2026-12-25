@@ -19,7 +19,7 @@ public class EquipmentSO : ScriptableObject
 
     public List<EquipmentEffects> equipmentEffects;
 
-    [Header("")]
+    [Header("Sprite")]
     public Sprite weaponSprite;
 }
 

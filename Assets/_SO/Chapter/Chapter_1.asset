@@ -29,4 +29,4 @@ MonoBehaviour:
     enemiesInNode:
     - {fileID: 1144887563915493798, guid: 77813a78509d2e14a91e45f92fda097c, type: 3}
   chapterSprite: {fileID: 4446666638731585993, guid: 5a8fd1dbf3e35754ca436cb9c1d7c7ee, type: 3}
-  isComplete: 1
+  isComplete: 0

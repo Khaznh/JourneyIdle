@@ -63,17 +63,17 @@ public class BaseStats : MonoBehaviour
 
     public float GetHealth()
     {
-        return health * (1 + ((healthIncrease) / 100)) + equipmentHealthIncrease;
+        return health * (1 + ((healthIncrease) / 100)) + equipmentHealthIncrease + TraitManager.Instance.healthPlus;
     }
 
     public float GetAttack()
     {
-        return attack * (1 + ((attackIncrease + bonusAttackIncrease) / 100)) + equipmentAttackIncrease;
+        return attack * (1 + ((attackIncrease + bonusAttackIncrease) / 100)) + equipmentAttackIncrease + TraitManager.Instance.attackPlus;
     }
 
     public float GetDefense()
     {
-        return defense * (1 + (defenseIncrease / 100)) + equipmentDefenceIncrease;
+        return defense * (1 + (defenseIncrease / 100)) + equipmentDefenceIncrease + TraitManager.Instance.defencePlus;
     }
 
     public float GetAttackSpeed()

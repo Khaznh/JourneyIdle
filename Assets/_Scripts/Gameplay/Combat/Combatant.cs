@@ -36,6 +36,8 @@ public class Combatant : MonoBehaviour
 
     public void Start()
     {
+        
+        GetData();
         EventManager.Instance.OnHealthCombatantChange(this, currentHealth, maxHealth);
         EventManager.Instance.OnHeal += Heal;
     }

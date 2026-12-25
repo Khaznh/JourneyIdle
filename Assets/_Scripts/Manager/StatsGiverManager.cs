@@ -57,6 +57,7 @@ public class StatsGiverManager : Singleton<StatsGiverManager>
 
     private void ApplyStat()
     {
+        Debug.Log("A");
         baseStats.equipmentHealthIncrease += stats[0];
         baseStats.equipmentAttackIncrease += stats[1];
         baseStats.equipmentDefenceIncrease += stats[2];

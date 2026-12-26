@@ -31,6 +31,7 @@ public class EventManager : Singleton<EventManager>
     public event Action<ResourceType> OnResourceTypeChange;
     public event Action<Trait> OnTraitDetail;
     public event Action<Trait> OnTraitBuy;
+    public event Action OnStatChangeDuringGame;
 
     protected override void Awake()
     {
@@ -161,5 +162,10 @@ public class EventManager : Singleton<EventManager>
     public void OnTraitBuyEvent(Trait trait)
     {
         OnTraitBuy?.Invoke(trait);
-    } 
+    }
+    
+    public void OnStatChangeDuringGameEvent()
+    {
+        OnStatChangeDuringGame?.Invoke();
+    }
 }

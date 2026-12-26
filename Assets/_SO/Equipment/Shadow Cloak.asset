@@ -23,9 +23,15 @@ MonoBehaviour:
       number: 8
     - type: 2
       number: 16
+  - raity: 2
+    listStatChanges:
+    - type: 0
+      number: 8
+    - type: 2
+      number: 16
   equipmentEffects:
   - raity: 2
-    effect: {fileID: 11400000, guid: 7aeac6265b2f33b4393b0b771a26f5b1, type: 2}
+    effect: {fileID: 11400000, guid: 2953c9c87a3a5804284d7663ecd08ba8, type: 2}
   - raity: 3
     effect: {fileID: 11400000, guid: 7aeac6265b2f33b4393b0b771a26f5b1, type: 2}
   - raity: 4

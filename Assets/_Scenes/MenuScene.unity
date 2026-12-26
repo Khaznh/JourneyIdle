@@ -251,6 +251,8 @@ MonoBehaviour:
   attackPlus: 0
   healthPlus: 0
   defencePlus: 0
+  coinPercenIncrease: 0
+  expIfRest: 0
 --- !u!1 &64391780
 GameObject:
   m_ObjectHideFlags: 0
@@ -297,7 +299,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProgessionManager
   gem: 0
   gold: 0
-  isCompleteChapter1: 0
+  levelArchive: 0
 --- !u!1 &126488996
 GameObject:
   m_ObjectHideFlags: 0
@@ -3288,7 +3290,7 @@ MonoBehaviour:
   - equipmentID: 1
     ownRaity: 1
   - equipmentID: 2
-    ownRaity: 1
+    ownRaity: 2
   - equipmentID: 3
     ownRaity: 1
   - equipmentID: 4

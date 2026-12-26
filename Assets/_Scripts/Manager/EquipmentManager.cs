@@ -28,6 +28,16 @@ public class EquipmentManager : Singleton<EquipmentManager>
         LoadEquipment();
     }
 
+    private void OnEnable()
+    {
+        EventManager.Instance.OnSceneLoad += ApplyStatWhenCombat;
+    }
+
+    private void OnDisable()
+    {
+        EventManager.Instance.OnSceneLoad -= ApplyStatWhenCombat;
+    }
+
     public List<int> GetEquipmentIDsByRaity(EquipmentRaity targetRaity)
     {
         List<int> resultIDs = new List<int>();
@@ -240,6 +250,71 @@ public class EquipmentManager : Singleton<EquipmentManager>
                 currentSubItem.ownRaity = equipmentRaity;
                 PlayerPrefs.SetString(equippedSubItem, $"{id}_{equipmentRaity}");
                 break;
+        }
+    }
+
+    private void ApplyStatWhenCombat()
+    {
+        if (FlowManager.Instance.GetSceneName() == "GameScene")
+        {
+            ApplyEquipmentEffect(currentWeapon);
+            ApplyEquipmentEffect(currentAmmor);
+            ApplyEquipmentEffect(currentHelmet);
+            ApplyEquipmentEffect(currentShield);
+            ApplyEquipmentEffect(currentSubItem);
+        } else
+        {
+            ClearEquipmentEffect(currentWeapon);
+            ClearEquipmentEffect(currentAmmor);
+            ClearEquipmentEffect(currentHelmet);
+            ClearEquipmentEffect(currentShield);
+            ClearEquipmentEffect(currentSubItem);
+        }
+    }
+
+    private void ApplyEquipmentEffect(OwnEquipment ownEquipment)
+    {
+        if (ownEquipment.equipmentID == 0 || ownEquipment.ownRaity == EquipmentRaity.None)
+        {
+            return;
+        }
+
+        EquipmentRaity currentRaity = ownEquipment.ownRaity;
+        if (currentRaity < EquipmentRaity.Uncommon) return;
+
+        var effects = GetEquipmentByID(ownEquipment.equipmentID).equipmentEffects;
+
+        foreach (var item in effects)
+        {
+            if (item.effect == null) continue;
+
+            if (item.raity >= EquipmentRaity.Uncommon && item.raity <= currentRaity)
+            {
+                item.effect.Apply();
+            }
+        }
+    }
+
+    private void ClearEquipmentEffect(OwnEquipment ownEquipment)
+    {
+        if (ownEquipment.equipmentID == 0 || ownEquipment.ownRaity == EquipmentRaity.None)
+        {
+            return;
+        }
+
+        EquipmentRaity currentRaity = ownEquipment.ownRaity;
+        if (currentRaity < EquipmentRaity.Uncommon) return;
+
+        var effects = GetEquipmentByID(ownEquipment.equipmentID).equipmentEffects;
+
+        foreach (var item in effects)
+        {
+            if (item.effect == null) continue;
+
+            if (item.raity >= EquipmentRaity.Uncommon && item.raity <= currentRaity)
+            {
+                item.effect.Clear();
+            }
         }
     }
 }

@@ -17,6 +17,7 @@ public class UIController : Singleton<UIController>
     [SerializeField] private GameObject equipmentScreen;
     [SerializeField] private GameObject battleScreen;
     [SerializeField] private GameObject upgradeScreen;
+    [SerializeField] private GameObject shopScreen;
 
     [Header("Equipment")]
     [SerializeField] private GameObject equipmentDetailsScreen;
@@ -101,6 +102,12 @@ public class UIController : Singleton<UIController>
                 RemoveScreen();
                 GameObject upgradeIns = AddScreen(upgradeScreen);
                 upgradeIns.transform.SetAsFirstSibling();
+                break;
+            case MenuType.Shop:
+                RemoveScreen();
+                RemoveScreen();
+                GameObject shopIns = AddScreen(shopScreen);
+                shopIns.transform.SetAsFirstSibling();
                 break;
         }
     }

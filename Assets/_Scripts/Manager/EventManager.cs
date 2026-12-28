@@ -33,6 +33,7 @@ public class EventManager : Singleton<EventManager>
     public event Action<Trait> OnTraitBuy;
     public event Action OnStatChangeDuringGame;
 
+
     protected override void Awake()
     {
         base.Awake();

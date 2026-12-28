@@ -20,12 +20,17 @@ public class EquipmentManager : Singleton<EquipmentManager>
     private string equippedShield = "Equipped_Shield";
     private string equippedSubItem = "Equipped_SubItem";
 
+    private string playerEquipmentKey = "Player_Equipment";
+    private string playerEquipmentCount = "Player_Equipment_Count";
+    private int count = 0;
+
     protected override void Awake()
     {
         base.Awake();
 
         DontDestroyOnLoad(gameObject);
         LoadEquipment();
+        LoadPlayerEquipment();
     }
 
     private void OnEnable()
@@ -316,6 +321,44 @@ public class EquipmentManager : Singleton<EquipmentManager>
                 item.effect.Clear();
             }
         }
+    }
+
+    public void LoadPlayerEquipment()
+    {
+        playerEquipments.Clear();
+
+        int count = PlayerPrefs.GetInt(playerEquipmentCount);
+
+        for (int i = 0; i < count; i++)
+        {
+            string data = PlayerPrefs.GetString($"{playerEquipmentKey}_{i}", "");
+            if (string.IsNullOrEmpty(data)) continue;
+
+            string[] parts = data.Split('_');
+            if (parts.Length != 2) continue;
+
+            if (int.TryParse(parts[0], out int id) &&
+                Enum.TryParse(parts[1], out EquipmentRaity raity))
+            {
+                if (id == 0 || raity == EquipmentRaity.None) continue;
+
+                playerEquipments.Add(new OwnEquipment
+                {
+                    equipmentID = id,
+                    ownRaity = raity
+                });
+            }
+        }
+    }
+
+    public void SavePlayerEquipment()
+    {
+        for (int i = 0; i < playerEquipments.Count; i++)
+        {
+            PlayerPrefs.SetString($"{playerEquipmentKey}_{i}", $"{playerEquipments[i].equipmentID}_{playerEquipments[i].ownRaity}");
+        }
+
+        PlayerPrefs.SetInt(playerEquipmentCount, playerEquipments.Count);
     }
 }
 

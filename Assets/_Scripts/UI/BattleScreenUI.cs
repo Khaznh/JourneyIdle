@@ -11,6 +11,8 @@ public class BattleScreenUI : MonoBehaviour
     [SerializeField] private Button chapterButton;
     [SerializeField] private Button moreButton;
     [SerializeField] private GameObject moreScreen;
+    [SerializeField] private GameObject rewardScreen;
+
 
     private void OnEnable()
     {
@@ -28,5 +30,12 @@ public class BattleScreenUI : MonoBehaviour
         {
             UIController.Instance.AddScreen(moreScreen);
         });
+    }
+
+    public void Reward()
+    {
+        GameObject ins = UIController.Instance.AddScreen(rewardScreen);
+        int index = Mathf.Max(0, ins.transform.parent.childCount - 2);
+        ins.transform.SetSiblingIndex(index);
     }
 }

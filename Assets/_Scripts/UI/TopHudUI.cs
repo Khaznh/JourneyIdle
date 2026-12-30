@@ -11,4 +11,9 @@ public class TopHudUI : MonoBehaviour
         coinText.text = ProgessionManager.Instance.gold.ToString();
         gemText.text = ProgessionManager.Instance.gem.ToString();
     }
+
+    public void AddCoin()
+    {
+        EventManager.Instance.OnMenuUIClickEvent(MenuType.Shop);
+    }
 }

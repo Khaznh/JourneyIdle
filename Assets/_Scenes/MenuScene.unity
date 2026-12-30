@@ -3237,6 +3237,82 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1859115836}
   m_CullTransparentMesh: 1
+--- !u!1 &1869738120
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1869738121}
+  - component: {fileID: 1869738122}
+  m_Layer: 0
+  m_Name: ShopManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1869738121
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1869738120}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 540, y: 960, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1869738122
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1869738120}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29d6a2521a681f64b8c9d79760360cf8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShopManager
+  equipmentPremiumInclude: []
+  statInEquipmentPremium:
+  - raityInChest: 4
+    percentage: 4
+  - raityInChest: 3
+    percentage: 36
+  - raityInChest: 2
+    percentage: 60
+  preEasyPity: 10
+  preX10Price: 3600
+  preX1Price: 400
+  equipmentEpicInclude: []
+  statInEquipmentEpic:
+  - raityInChest: 4
+    percentage: 4
+  - raityInChest: 3
+    percentage: 36
+  - raityInChest: 2
+    percentage: 60
+  epicPity: 10
+  epicX1Price: 300
+  equipmentRareInclude: []
+  statInEquipmentRare:
+  - raityInChest: 1
+    percentage: 67
+  - raityInChest: 2
+    percentage: 33
+  rarePity: 10
+  rareX1Price: 80
+  playerPrePity: 0
+  playerEpicPity: 0
+  playerRarePity: 0
 --- !u!1 &1885157752
 GameObject:
   m_ObjectHideFlags: 0
@@ -3287,19 +3363,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 63298826cc4d1df43a06c8b1b9a452d8, type: 2}
   - {fileID: 11400000, guid: e84a2d02f0f5102479aa0eb4247d8bad, type: 2}
   - {fileID: 11400000, guid: 06bd1a7501a48e7448f48c2c6c78f29b, type: 2}
-  playerEquipments:
-  - equipmentID: 1
-    ownRaity: 1
-  - equipmentID: 2
-    ownRaity: 2
-  - equipmentID: 3
-    ownRaity: 1
-  - equipmentID: 4
-    ownRaity: 1
-  - equipmentID: 5
-    ownRaity: 1
-  - equipmentID: 5
-    ownRaity: 1
+  playerEquipments: []
   currentWeapon:
     equipmentID: 0
     ownRaity: 0
@@ -3658,6 +3722,7 @@ SceneRoots:
   - {fileID: 64391782}
   - {fileID: 30043701}
   - {fileID: 2053057236}
+  - {fileID: 1869738121}
   - {fileID: 1982870057}
   - {fileID: 1203007653}
   - {fileID: 988214263}

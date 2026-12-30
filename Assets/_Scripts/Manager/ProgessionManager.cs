@@ -5,6 +5,8 @@ public class ProgessionManager : Singleton<ProgessionManager>
     [Header("Resource")]
     public int gem = 0;
     public int gold = 0;
+    public int rareKey = 0;
+    public int epicKey = 0;
 
     [Header("Progess var")]
     public int levelArchive = 0;
@@ -27,6 +29,8 @@ public class ProgessionManager : Singleton<ProgessionManager>
     {
         PlayerPrefs.GetInt("Collected_Gem", 0);
         PlayerPrefs.GetInt("Collected_Gold", 0);
+        PlayerPrefs.GetInt("Rare_Key", 0);
+        PlayerPrefs.GetInt("Epic_Key", 0);
     }
 
     private void SaveRes(ResourceType resourceType)
@@ -39,6 +43,12 @@ public class ProgessionManager : Singleton<ProgessionManager>
             case ResourceType.Coin:
                 PlayerPrefs.SetInt("Collected_Gold", gold);
                 break;
+            case ResourceType.RareKey:
+                PlayerPrefs.SetInt("Rare_Key", rareKey);
+                break;
+            case ResourceType.EpicKey:
+                PlayerPrefs.SetInt("Epic_Key", epicKey);
+                break;
         }
     }
 }
@@ -47,5 +57,7 @@ public enum ResourceType
 {
     None,
     Gem,
-    Coin
+    Coin,
+    RareKey,
+    EpicKey
 }

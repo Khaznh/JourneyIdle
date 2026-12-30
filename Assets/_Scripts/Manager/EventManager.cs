@@ -32,8 +32,9 @@ public class EventManager : Singleton<EventManager>
     public event Action<Trait> OnTraitDetail;
     public event Action<Trait> OnTraitBuy;
     public event Action OnStatChangeDuringGame;
-
-
+    public event Action<BuyType, ChestType> OnBuyChest;
+    public event Action OnBuyFreeChest;
+    public event Action<ChestType> OnBuyChestByKey;
     protected override void Awake()
     {
         base.Awake();
@@ -168,5 +169,20 @@ public class EventManager : Singleton<EventManager>
     public void OnStatChangeDuringGameEvent()
     {
         OnStatChangeDuringGame?.Invoke();
+    }
+
+    public void OnBuyChestEvent(BuyType buyType, ChestType chestType)
+    {
+        OnBuyChest?.Invoke(buyType, chestType);
+    }
+
+    public void OnBuyFreeChestEvent()
+    {
+        OnBuyFreeChest?.Invoke();
+    }
+
+    public void OnBuyChestByKeyEvent(ChestType chestType)
+    {
+        OnBuyChestByKey?.Invoke(chestType);
     }
 }

@@ -47,6 +47,7 @@ public class ShopManager : Singleton<ShopManager>
         EventManager.Instance.OnBuyChest += BuyChest;
         EventManager.Instance.OnBuyFreeChest += BuyFreeChest;
         EventManager.Instance.OnBuyChestByKey += BuyChestByKey;
+        EventManager.Instance.OnBuyFreeGem += BuyFreeGem;
         LoadPlayerPity();
         LoadCycle();
     }
@@ -56,6 +57,7 @@ public class ShopManager : Singleton<ShopManager>
         EventManager.Instance.OnBuyChest -= BuyChest;
         EventManager.Instance.OnBuyFreeChest -= BuyFreeChest;
         EventManager.Instance.OnBuyChestByKey -= BuyChestByKey;
+        EventManager.Instance.OnBuyFreeGem -= BuyFreeGem;
     }
 
     private void Update()
@@ -71,11 +73,19 @@ public class ShopManager : Singleton<ShopManager>
         }
     }
 
+    private void BuyFreeGem()
+    {
+        lastCycleGem = GetCurrentCycle();
+        PlayerPrefs.SetInt(GEM_RESET, lastCycleGem);
+        canGetGemFree = false;
+    }
+
     private void BuyFreeChest()
     {
         BuyChest(BuyType.One, ChestType.Rare);
         lastCycleChest = GetCurrentCycle();
         PlayerPrefs.SetInt(CHEST_RESET, lastCycleChest);
+       canGetChestFree = false;
     }
 
     private void BuyChestByKey(ChestType chestType)

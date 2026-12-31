@@ -22,6 +22,9 @@ public class UIController : Singleton<UIController>
     [Header("Equipment")]
     [SerializeField] private GameObject equipmentDetailsScreen;
 
+    [Header("Result")]
+    [SerializeField] private GameObject resultDetailsScreen;
+
     private Stack<GameObject> screenStack = new Stack<GameObject>();
 
     private void Start()
@@ -30,6 +33,7 @@ public class UIController : Singleton<UIController>
         EventManager.Instance.OnEncounterShowUI += SpawnEncounterUI;
         EventManager.Instance.OnMenuUIClick += SpawnMenuTypeScreen;
         EventManager.Instance.OnWeaponDetail += SpawnEquipmentDetails;
+        EventManager.Instance.OnShowRewardResultScreen += SpawnRewardResult;
     }
 
     private void OnDestroy()
@@ -38,6 +42,7 @@ public class UIController : Singleton<UIController>
         EventManager.Instance.OnEncounterShowUI -= SpawnEncounterUI;
         EventManager.Instance.OnMenuUIClick -= SpawnMenuTypeScreen;
         EventManager.Instance.OnWeaponDetail -= SpawnEquipmentDetails;
+        EventManager.Instance.OnShowRewardResultScreen -= SpawnRewardResult;
     }
 
     private void ShowChoosePerkScreen(List<PerkData> perkList)
@@ -116,6 +121,12 @@ public class UIController : Singleton<UIController>
     {
         GameObject screen = AddScreen(equipmentDetailsScreen);
         screen.GetComponent<EquipmentDetailUI>().Init(id, equipmentRaity, isEquip);
+    }
+
+    private void SpawnRewardResult(List<RewardType> rewardTypes)
+    {
+        GameObject ins = AddScreen(resultDetailsScreen);
+        ins.GetComponent<RewardResultScreenUI>().Init(rewardTypes);
     }
 
     public GameObject AddScreen(GameObject prefab)

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class CoinShopUI : MonoBehaviour
@@ -16,5 +17,14 @@ public class CoinShopUI : MonoBehaviour
         ProgessionManager.Instance.gold += coinGain;
         EventManager.Instance.OnResourceTypeChangeEvent(ResourceType.Gem);
         EventManager.Instance.OnResourceTypeChangeEvent(ResourceType.Coin);
+
+        List<RewardType> rewardTypes = new();
+        rewardTypes.Add(new RewardType
+        {
+            resourceType = ResourceType.Coin,
+            rewardNumber = coinGain
+        });
+
+        EventManager.Instance.OnShowRewardResultScreenEvent(rewardTypes);
     }
 }

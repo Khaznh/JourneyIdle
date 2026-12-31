@@ -27,10 +27,10 @@ public class ProgessionManager : Singleton<ProgessionManager>
 
     private void LoadSave()
     {
-        PlayerPrefs.GetInt("Collected_Gem", 0);
-        PlayerPrefs.GetInt("Collected_Gold", 0);
-        PlayerPrefs.GetInt("Rare_Key", 0);
-        PlayerPrefs.GetInt("Epic_Key", 0);
+        gem = PlayerPrefs.GetInt("Collected_Gem", 0);
+        gold =  PlayerPrefs.GetInt("Collected_Gold", 0);
+        rareKey =  PlayerPrefs.GetInt("Rare_Key", 0);
+        epicKey = PlayerPrefs.GetInt("Epic_Key", 0);
     }
 
     private void SaveRes(ResourceType resourceType)

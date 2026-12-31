@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
@@ -14,6 +15,16 @@ public class ResourceShopUI : MonoBehaviour
         {
             ProgessionManager.Instance.gem += gemGet;
             EventManager.Instance.OnResourceTypeChangeEvent(ResourceType.Gem);
+            List<RewardType> rewardTypes = new();
+            rewardTypes.Add(new RewardType
+            {
+                resourceType = ResourceType.Gem,
+                rewardNumber = gemGet
+            });
+
+            EventManager.Instance.OnShowRewardResultScreenEvent(rewardTypes);
+            EventManager.Instance.OnBuyFreeGemEvent();
+            return;
         }
     }
 
@@ -28,6 +39,7 @@ public class ResourceShopUI : MonoBehaviour
         {
             vipShow.SetActive(false);
             priceText.text = "Free";
+
             return;
         }
 

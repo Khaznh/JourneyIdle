@@ -34,7 +34,10 @@ public class EventManager : Singleton<EventManager>
     public event Action OnStatChangeDuringGame;
     public event Action<BuyType, ChestType> OnBuyChest;
     public event Action OnBuyFreeChest;
+    public event Action OnBuyFreeGem;
     public event Action<ChestType> OnBuyChestByKey;
+    public event Action<List<RewardType>> OnShowRewardResultScreen;
+
     protected override void Awake()
     {
         base.Awake();
@@ -184,5 +187,15 @@ public class EventManager : Singleton<EventManager>
     public void OnBuyChestByKeyEvent(ChestType chestType)
     {
         OnBuyChestByKey?.Invoke(chestType);
+    }
+
+    public void OnShowRewardResultScreenEvent(List<RewardType> rewardTypes)
+    {
+        OnShowRewardResultScreen?.Invoke(rewardTypes);
+    }
+
+    public void OnBuyFreeGemEvent()
+    {
+        OnBuyFreeGem?.Invoke();
     }
 }

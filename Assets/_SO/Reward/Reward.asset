@@ -21,7 +21,7 @@ MonoBehaviour:
       rewardNumber: 1000
     - resourceType: 1
       rewardNumber: 100
-    isClaimable: 0
+    isClaimable: 1
     isUnlock: 0
   - rewardTitle: Kill 52 Enemies in Chapter 1
     chapterNumber: 1

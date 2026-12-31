@@ -76,6 +76,7 @@ public class RewardScreenUI : MonoBehaviour
                         case ResourceType.Coin:
                             ProgessionManager.Instance.gold += rewardType.rewardNumber;
                             EventManager.Instance.OnResourceTypeChangeEvent(ResourceType.Coin);
+                            
                             break;
                         case ResourceType.Gem:
                             ProgessionManager.Instance.gem += rewardType.rewardNumber;
@@ -84,6 +85,7 @@ public class RewardScreenUI : MonoBehaviour
                     }
                 }
 
+                EventManager.Instance.OnShowRewardResultScreenEvent(currentReward.rewards);
                 currentReward.isUnlock = true;
                 Init();
             });
